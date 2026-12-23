@@ -1,0 +1,33 @@
+# Fuerza Personal · PC y Android
+
+Entrenador personal gratuito en español para el navegador del PC y Android 8 o posterior. Incluye una biblioteca de 132 ejercicios con demostraciones 3D, rutinas adaptadas al material disponible y seguimiento semanal.
+
+[Ver vídeo de presentación en español (MP4)](video/Fuerza.mp4) · [Subtítulos](video/Fuerza.srt)
+
+**Versión 1.4 · En pruebas** · [Instaladores APK](APK/) · [Guía de uso](docs/USO.md) · [Compilar en Ubuntu o Windows](docs/COMPILAR.md)
+
+## Elige tu plataforma
+
+- [PC · Abrir en el navegador](docs/PC.md)
+- [Android · Instalar o actualizar](docs/ANDROID.md)
+
+## Primeros pasos
+
+1. En PC, extrae el proyecto y abre `PC/index.html`. En Android, abre [APK](APK/) y comprueba si hay un archivo con extensión `.apk`. Si solo aparece la guía, puedes [compilar desde el código fuente](docs/COMPILAR.md).
+2. Crea un perfil, elige el material y completa **Evaluación**.
+3. En **Hoy**, revisa el plan y las series por grupo muscular. En **Cardio**, elige una modalidad. El programa de carrera comienza con marcha.
+4. Registra las sesiones y completa el test semanal para revisar la progresión.
+
+## Datos y alcance
+
+La aplicación guarda el historial en el dispositivo. Las copias JSON incluyen datos personales y de salud en texto sin cifrar. Guárdalas en privado. Evita publicar capturas o informes que identifiquen a usuarios.
+
+La planificación está orientada a adultos. Las reglas de ajuste son experimentales. La aplicación no realiza diagnósticos ni sustituye una valoración profesional.
+
+## Créditos
+
+Programado por **Enrique Manuel Moreno Perez**.
+
+Las láminas de *Strength Training Anatomy* de Frédéric Delavier sirvieron de referencia para 111 fichas. Otras 21 propuestas están adaptadas al hogar. La aplicación genera las demostraciones en 3D. En **Acerca del programa** se incluyen también el libro de Brad Schoenfeld sobre hipertrofia y once artículos científicos con sus DOI.
+
+El repositorio contiene el código de la aplicación. Los libros, las láminas originales y las claves de firma quedan fuera del proyecto.
