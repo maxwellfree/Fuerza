@@ -1,0 +1,8 @@
+Fuerza 1.4 · Prueba local para adultos
+Abre index.html en Chrome y utiliza siempre la misma carpeta y perfil.
+El historial se guarda en el navegador. Exporta una copia desde Historial antes de cambiar de carpeta o borrar los datos del navegador. La copia contiene datos de salud sin cifrar.
+Crea un perfil o importa una copia. Completa Evaluación. No fuerces las pruebas ni declares resultados que no hayas obtenido.
+Hoy muestra los días del plan, el reparto muscular y las etapas de carrera si eliges esa opción. Las sesiones por intervalos se inician desde Hoy, con el día correspondiente seleccionado. Cardio sigue siendo independiente.
+La progresión depende del test semanal y de sesiones guardadas. Si te detienes, usa Pausa o Parar por dolor. No manipules el teléfono corriendo. El temporizador se pausa al ocultar la página.
+Las tareas funcionales y reglas de ajuste son experimentales. Consulta Acerca del programa para los fundamentos y sus límites.
+En Cardio selecciona Correr · marcha y carrera. Si aún no se ha activado, pulsa Activar marcha y carrera.

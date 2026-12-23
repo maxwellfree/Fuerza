@@ -1,0 +1,17 @@
+FUERZA PERSONAL 1.4 · Android · Compilación en Ubuntu
+Proyecto fuente. Usa el mismo usuario y equipo de la compilación anterior.
+Instala JDK 21 y Android SDK Platform 36 si aún no están disponibles.
+La primera compilación requiere conexión a Internet para las herramientas.
+Desde el directorio descomprimido ejecuta
+
+export ANDROID_HOME="$HOME/Android/Sdk"
+export JAVA_HOME="/usr/lib/jvm/java-21-openjdk-amd64"
+sh generar.sh
+
+El archivo resultante se llama Fuerza-Personal.apk. Es una compilación debug para pruebas.
+Antes de actualizar exporta el historial a un lugar privado. Conserva ~/.android/debug.keystore.
+Instala encima de la versión anterior. Si Android rechaza la actualización, verifica la firma sin desinstalar.
+La versión conserva el identificador de aplicación y el espacio de datos de Android.
+En perfiles anteriores completa Evaluación antes de iniciar el nuevo plan.
+Comprueba Cardio > Modalidad > Correr, el temporizador, las animaciones 3D y la exportación de datos.
+En Acerca del programa encontrarás dos libros de referencia y once artículos.

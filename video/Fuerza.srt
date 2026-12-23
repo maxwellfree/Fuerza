@@ -1,0 +1,64 @@
+1
+00:00:00,000 --> 00:00:03,390
+¿Qué puedes entrenar hoy, con el material que tienes a mano?
+
+2
+00:00:03,390 --> 00:00:09,600
+Fuerza Personal es totalmente gratuita y te ayuda a organizar tu semana, en casa o en el gimnasio.
+
+3
+00:00:09,600 --> 00:00:13,610
+Primero, elige tu objetivo y marca el equipo disponible.
+
+4
+00:00:13,610 --> 00:00:20,380
+Una evaluación breve recoge cómo caminas, cómo te levantas de una silla y qué movimientos te resultan cómodos.
+
+5
+00:00:20,380 --> 00:00:22,520
+El plan se adapta a tus respuestas.
+
+6
+00:00:22,520 --> 00:00:30,160
+Explora ciento treinta y dos ejercicios en tres dimensiones. Gira la vista y observa el recorrido antes de empezar.
+
+7
+00:00:30,160 --> 00:00:34,810
+Durante la sesión, registra las repeticiones, el peso y el esfuerzo.
+
+8
+00:00:34,810 --> 00:00:40,900
+El resumen distingue las series que trabajan un músculo de forma directa de aquellas en las que participa como apoyo.
+
+9
+00:00:40,900 --> 00:00:45,680
+¿Quieres empezar a correr? En cardio, elige marcha y carrera.
+
+10
+00:00:45,680 --> 00:00:51,780
+El programa comienza caminando. Cuando cumples los criterios, alterna intervalos de trote y marcha.
+
+11
+00:00:51,780 --> 00:00:55,380
+Cada semana, revisa tu recuperación y las sesiones completadas.
+
+12
+00:00:55,380 --> 00:01:02,240
+Por ejemplo, si las series te resultan cómodas y mantienes la técnica, el plan puede proponer una repetición más.
+
+13
+00:01:02,240 --> 00:01:08,480
+El diseño se basa en evidencia científica sobre entrenamiento de fuerza, progresión y actividad física.
+
+14
+00:01:08,480 --> 00:01:17,100
+En Acerca del programa puedes consultar once artículos y dos libros. Las reglas de ajuste de la aplicación aún son experimentales.
+
+15
+00:01:17,100 --> 00:01:20,790
+Tu historial se guarda en el teléfono y puedes exportarlo.
+
+16
+00:01:20,790 --> 00:01:24,960
+Conoce el proyecto y consulta la guía de Fuerza Personal en GitHub.
+
