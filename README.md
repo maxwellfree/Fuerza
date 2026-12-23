@@ -2,7 +2,11 @@
 
 Entrenador personal gratuito en español para el navegador del PC y Android 8 o posterior. Incluye una biblioteca de 132 ejercicios con demostraciones 3D, rutinas adaptadas al material disponible y seguimiento semanal.
 
-[Ver vídeo de presentación en español (MP4)](video/Fuerza.mp4) · [Subtítulos](video/Fuerza.srt)
+[![Fuerza Personal · Vista previa animada de la aplicación](video/Presentacion.gif)](https://github.com/maxwellfree/Fuerza/raw/refs/heads/main/video/Fuerza.mp4)
+
+**[Abrir o descargar el vídeo con voz en español · MP4 · 1 min 25 s](https://github.com/maxwellfree/Fuerza/raw/refs/heads/main/video/Fuerza.mp4)** · [Subtítulos](video/Fuerza.srt)
+
+Si el navegador descarga el vídeo, abre `Fuerza.mp4` con tu reproductor. La vista previa animada es silenciosa.
 
 **Versión 1.4 · En pruebas** · [Instaladores APK](APK/) · [Guía de uso](docs/USO.md) · [Compilar en Ubuntu o Windows](docs/COMPILAR.md)
 
