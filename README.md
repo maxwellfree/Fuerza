@@ -8,7 +8,15 @@ Entrenador personal gratuito en español para el navegador del PC y Android 8 o 
 
 Si el navegador descarga el vídeo, abre `Fuerza.mp4` con tu reproductor. La vista previa animada es silenciosa.
 
-**Versión 1.5 · En pruebas** · [Instaladores APK](APK/) · [Guía de uso](docs/USO.md) · [Compilar en Ubuntu o Windows](docs/COMPILAR.md)
+**Android 1.5.1 · PC 1.5 · En pruebas** · [Instaladores APK](APK/) · [Guía de uso](docs/USO.md) · [Compilar en Ubuntu o Windows](docs/COMPILAR.md)
+
+## Android 1.5.1 · Código fuente
+
+**[Descargar el proyecto Android 1.5.1](Versiones/1.5.1/Fuerza_Android_151.zip)** · [Compilación y actualización](LEEME.txt)
+
+Incluye el entrenador integrado con el atlas, cuatro movimientos de cardio, medidas corporales opcionales, gestión de perfiles y referencias conservadoras de carga. El perfil de carga es experimental y no predice lesiones.
+
+La raíz del repositorio contiene el proyecto Android 1.5.1. El APK de esta versión aún no se ha compilado ni probado en un teléfono. Antes de actualizar, exporta cada perfil desde Historial y conserva la firma de la aplicación instalada.
 
 ## Descargas de la versión 1.5
 
@@ -17,7 +25,7 @@ Si el navegador descarga el vídeo, abre `Fuerza.mp4` con tu reproductor. La vis
 
 El atlas muestra dos modelos anatómicos y el maniquí de referencia en una esquina. Necesita WebGL 2. Durante el descanso puedes ver la serie siguiente. El historial añade una estimación experimental de cumplimiento por grupo. Consulta los créditos, las licencias y las referencias en Acerca del programa.
 
-En Android, pulsa Configurar avisos del reloj durante una etapa. Revisa los permisos de notificación y alarmas. Verifica los avisos con la pantalla bloqueada en tu teléfono. El temporizador recupera la etapa actual. La compilación y prueba física de 1.5 quedan pendientes.
+En Android, pulsa Configurar avisos del reloj durante una etapa. Revisa los permisos de notificación y alarmas. Verifica los avisos con la pantalla bloqueada en tu teléfono. El temporizador recupera la etapa actual. 
 
 ## Elige tu plataforma
 

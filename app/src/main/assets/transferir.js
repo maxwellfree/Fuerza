@@ -6,18 +6,8 @@ function base(y,z){
  const x=y.clone().cross(z).normalize();
  return Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,x.clone().cross(y).normalize())).normalize()
 }
-const categorias={b:['Bíceps','biceps'],t:['Tríceps','triceps'],w:['Antebrazos','forearm_flexors','forearm_extensors'],d:['Hombros','shoulders'],p:['Pectorales','chest'],l:['Espalda','lats','upper_back'],q:['Cuádriceps','quads'],g:['Glúteos','glutes'],a:['Abdominales','abs','obliques'],h:['Isquiotibiales','hamstrings'],i:['Aductores','adductors'],c:['Pantorrilla','calves']};
-function etiquetas(meta,i){
- const n=catalogo.list[i][0];
- let codes=[...new Set(catalogo.list[i][11])];
- if(n===210||[44,80,81,82,83].includes(n))return [['Trapecio',meta.structures.filter(s=>s.base.startsWith('trapezius')).map(s=>s.base)]];
- return codes.map(c=>{
- const [label,...grupos]=categorias[c];
- const ids=new Set([].concat(...meta.groups.filter(g=>grupos.includes(g.id)).map(g=>g.structures)));
- return [label,meta.structures.filter(s=>ids.has(s.id)).map(s=>s.base)]
- })
-}
 function captura(i,t){
+ if(i>=inicioCardio)return ciclo15(i,t);
  const lados=[];
  catalogo.scene(i,t,()=>{},(hip,knee,ankle,sh,elbow,hand,wrist,s,up,front,fd,footup,H)=>{
  lados.push({hip:conv(hip),k:conv(knee),a:conv(ankle),sh:conv(sh),el:conv(elbow),w:conv(wrist||hand),hand:conv(hand),side:s===1?'_r':'_l',up:conv(up),front:conv(front),fd:conv(fd),fu:conv(footup),H:conv(H)})

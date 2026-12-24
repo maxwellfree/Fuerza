@@ -40,7 +40,7 @@ public class MainActivity extends Activity {
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request){
                 String u=request.getUrl().toString();
                 if(u.startsWith(ORIGIN)){
-                    String name=u.substring(ORIGIN.length()).split("#",2)[0];
+                    String name=u.substring(ORIGIN.length()).split("[?#]",2)[0];
                     if(name.matches("[a-zA-Z0-9_-]+[.](html|js|css|jpg)")||name.equals("vendor/LICENSE")||name.equals("vendor/LICENSE-rig.txt")||name.equals("datos/arm26.osim")){
                         String mime=name.endsWith(".jpg")?"image/jpeg":name.endsWith(".js")?"application/javascript":name.endsWith(".css")?"text/css":name.endsWith(".html")?"text/html":"text/plain";
                         try{return new WebResourceResponse(mime,mime.equals("image/jpeg")?null:"UTF-8",getAssets().open(name));}

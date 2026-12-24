@@ -1,11 +1,32 @@
-FUERZA PERSONAL 1.5 · Código fuente para Android
-Descomprime el ZIP en ~/workspace. Necesitas JDK 17 o 21, Android SDK Platform 36 y acceso a Internet para las dependencias de la primera compilación.
-cd ~/workspace/Fuerza_Android_15
-export ANDROID_HOME="$HOME/Android/Sdk"
-export JAVA_HOME="/usr/lib/jvm/java-21-openjdk-amd64"
-sh generar.sh
+FUERZA PERSONAL · ANDROID 1.5.1 · Código fuente
+Identificador ws.moreno.fuerza.personal · versionCode 7
+Android 8.0 o posterior. El atlas necesita Android System WebView actualizado y WebGL 2.
 
-Salida en Fuerza-Personal.apk. Para actualizar conserva la misma clave de firma del equipo de compilación. Exporta antes la historia desde Historial. Evita desinstalar la versión previa sin copia. No compartas la clave.
+PREPARACIÓN
+Descomprime el ZIP y trabaja desde la carpeta Fuerza_Android_151.
+Instala JDK 17 o 21 y Android SDK Platform 36. La primera preparación y compilación requieren Internet. No se incluyen SDK, claves de firma, APK ni datos de usuarios.
+Gradle 8.11.1 y Android Gradle Plugin 8.10.1. El archivo Preparar.java descarga el iniciador oficial de Gradle y comprueba su SHA-256. Los scripts de compilación ya ejecutan este paso.
 
-En una etapa pulsa Configurar avisos del reloj. Activa notificaciones y vuelve a pulsar para revisar Alarmas y recordatorios. Revisa sonido y vibración del canal Final de etapa. Los permisos, el ahorro de batería y No molestar pueden limitar los avisos. Prueba una etapa corta bloqueando la pantalla. Al volver, comprueba el tiempo y avanza manualmente. El reloj calcula el tiempo de la etapa actual, sin registrar series automáticamente. Una parada forzada o reinicio del teléfono puede cancelar los avisos.
-Comprueba que se puede recuperar una etapa al volver a abrir. Verifica los dos modelos con Android System WebView actualizado y WebGL 2. Usa la vista esquemática si el teléfono no admite el atlas.
+LINUX
+Con el SDK en la ruta habitual y el JDK instalado, ejecuta desde la carpeta del proyecto
+  sh generar.sh
+Si el SDK está en otra carpeta, define ANDROID_HOME y, si hace falta, JAVA_HOME antes de ejecutar el script.
+
+WINDOWS
+Con Android Studio y el SDK instalados, ejecuta GENERAR.bat. Si usas rutas distintas de las habituales, define JAVA_HOME y ANDROID_HOME.
+
+ANDROID STUDIO
+Antes de abrir el proyecto por primera vez, ejecuta desde su carpeta con un JDK 17 o 21
+  java Preparar.java
+Abre la carpeta que contiene settings.gradle. Sincroniza Gradle y compila el módulo app.
+
+SALIDA
+Los scripts generan Fuerza-Personal.apk en la raíz del proyecto. Es una compilación debug. Android Studio y Gradle dejan el APK debug en app/build/outputs/apk/debug/app-debug.apk.
+
+ACTUALIZACIÓN
+Antes de actualizar, exporta cada perfil desde Historial. Para actualizar la app instalada necesitas la misma firma. Si las firmas difieren, no desinstales sin una copia de los datos. Los perfiles de PC se transfieren mediante exportación e importación JSON.
+
+PRUEBA EN EL TELÉFONO
+Comprueba el atlas en vertical y horizontal, los dos modelos, la marcha, bicicleta, elíptica y trote. Prueba una serie, el aviso de carga, la pausa, Acerca de y el regreso desde el botón Atrás.
+Durante una etapa usa Configurar avisos del reloj para revisar notificaciones, alarmas y el canal Final de etapa. Comprueba un intervalo corto con pantalla bloqueada. Los permisos, el ahorro de batería y No molestar pueden limitar los avisos. Un reinicio o una parada forzada pueden cancelarlos.
+Comprueba que se recupera una etapa pendiente y que se puede exportar e importar un perfil de prueba. El perfil de carga es experimental y no predice lesiones.
