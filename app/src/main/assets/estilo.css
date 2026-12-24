@@ -22,3 +22,5 @@ body{overflow-wrap:anywhere}button,input,select{min-height:44px}
 #pruebas label{display:grid;gap:8px;min-width:0}
 #pruebas select{width:100%;min-width:0;white-space:normal;height:auto}
 #pruebas .card{margin-bottom:18px}
+.marcha{background:#edf4e4;border-radius:16px;text-align:center;padding:8px}.paso{transform-box:fill-box;transform-origin:top center;animation:andar 1.6s ease-in-out infinite}.paso.op{animation-delay:-.8s}@keyframes andar{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}@media(prefers-reduced-motion:reduce){.paso{animation:none}}
+#entrada15{position:fixed;inset:0;display:grid;place-content:center;background:#123835;color:white;text-align:center;z-index:9999;font-size:26px;letter-spacing:3px}#entrada15 svg{margin:auto;width:150px}#entrada15 small{color:#c6e776;font-size:13px;margin:12px}

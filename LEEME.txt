@@ -1,17 +1,11 @@
-FUERZA PERSONAL 1.4 · Android · Compilación en Ubuntu
-Proyecto fuente. Usa el mismo usuario y equipo de la compilación anterior.
-Instala JDK 21 y Android SDK Platform 36 si aún no están disponibles.
-La primera compilación requiere conexión a Internet para las herramientas.
-Desde el directorio descomprimido ejecuta
-
+FUERZA PERSONAL 1.5 · Código fuente para Android
+Descomprime el ZIP en ~/workspace. Necesitas JDK 17 o 21, Android SDK Platform 36 y acceso a Internet para las dependencias de la primera compilación.
+cd ~/workspace/Fuerza_Android_15
 export ANDROID_HOME="$HOME/Android/Sdk"
 export JAVA_HOME="/usr/lib/jvm/java-21-openjdk-amd64"
 sh generar.sh
 
-El archivo resultante se llama Fuerza-Personal.apk. Es una compilación debug para pruebas.
-Antes de actualizar exporta el historial a un lugar privado. Conserva ~/.android/debug.keystore.
-Instala encima de la versión anterior. Si Android rechaza la actualización, verifica la firma sin desinstalar.
-La versión conserva el identificador de aplicación y el espacio de datos de Android.
-En perfiles anteriores completa Evaluación antes de iniciar el nuevo plan.
-Comprueba Cardio > Modalidad > Correr, el temporizador, las animaciones 3D y la exportación de datos.
-En Acerca del programa encontrarás dos libros de referencia y once artículos.
+Salida en Fuerza-Personal.apk. Para actualizar conserva la misma clave de firma del equipo de compilación. Exporta antes la historia desde Historial. Evita desinstalar la versión previa sin copia. No compartas la clave.
+
+En una etapa pulsa Configurar avisos del reloj. Activa notificaciones y vuelve a pulsar para revisar Alarmas y recordatorios. Revisa sonido y vibración del canal Final de etapa. Los permisos, el ahorro de batería y No molestar pueden limitar los avisos. Prueba una etapa corta bloqueando la pantalla. Al volver, comprueba el tiempo y avanza manualmente. El reloj calcula el tiempo de la etapa actual, sin registrar series automáticamente. Una parada forzada o reinicio del teléfono puede cancelar los avisos.
+Comprueba que se puede recuperar una etapa al volver a abrir. Verifica los dos modelos con Android System WebView actualizado y WebGL 2. Usa la vista esquemática si el teléfono no admite el atlas.

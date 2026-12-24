@@ -13,7 +13,7 @@ const btn=(s,a,c='')=>'<button type="button" class="'+c+'" onclick="'+a+'">'+s+'
 const input=(name,label,type,val,min,max,step=1)=>'<label>'+label+'<input required name="'+name+'" type="'+type+'" value="'+esc(val)+'" min="'+min+'" max="'+max+'" step="'+step+'"></label>';
 const pick=(n,l,opts,v)=>'<label>'+l+'<select name="'+n+'" required>'+opts.map((a,i)=>'<option value="'+i+'" '+(i===Number(v)?'selected':'')+'>'+a+'</option>').join('')+'</select></label>';
 const warning='<div class="warn">Si aparece dolor, mareo o falta de aire inusual, detente. Ante dolor de pecho o dificultad respiratoria intensa, solicita ayuda urgente.</div>';
-const activities=['Caminar','Bicicleta','Elíptica'],levels=['Estoy empezando','Entreno con regularidad'],goals=['Salud general','Fuerza','Resistencia','Hipertrofia'],gear=['Sin pesas','Mancuernas ligeras'],sex=['Prefiero no indicarlo','Mujer','Hombre','Otro'];
+const activities=['Caminar','Bicicleta','Elíptica'],levels=['Adaptación','Principiante','Intermedio','Avanzado','Alto rendimiento relativo'],goals=['Salud general','Fuerza','Resistencia','Hipertrofia'],gear=['Sin pesas','Mancuernas ligeras'],sex=['Prefiero no indicarlo','Mujer','Hombre','Otro'];
 const catalog={
  85:['Sentadilla','Piernas','Separa los pies al ancho de los hombros. Lleva la cadera atrás, flexiona hasta una altura cómoda y sube con los talones apoyados. Empieza sin peso.'],
  53:['Flexión en pared','Pecho y tríceps','Usa una pared en vez del suelo de la ilustración. Apoya las manos a la altura del pecho, mantén el cuerpo alineado y acerca el pecho doblando los codos. Empuja con suavidad.'],
@@ -43,7 +43,7 @@ function escena(id,mini){
  const code=modelos[id]||'D'+String(id).padStart(3,'0');
  return visorHTML.replace('<script>', '<script>window.elegido="'+code+'";').replace('</style>',(mini?'header,.filtros,details,nav,aside,.controls{display:none!important}main{padding:0}article{display:block}figure{height:100vh;margin:0}':'')+'</style>')
 }
-function photo(id){return btn('Ver en 3D','ver3D('+id+')','light')}
+function photo(id){return btn('Anatomía 3D','openAtlas('+id+')')+btn('Ver en 3D','ver3D('+id+')','light')}
 function cover(){return ''}
 const material3D=JSON.parse(visorHTML.split('const db=')[1].split(';\n')[0]);
 const equipos=['Casa','Sin equipo','Objetos de casa','Gimnasio'];
@@ -56,20 +56,20 @@ function configurar(a){
 }
 function go(s){
  if(session && !confirm('¿Salir de la sesión sin registrar?'))return;
- session=null;screen=s;window.scrollTo(0,0);
+ session=null;if(typeof snapshot==="function")snapshot();screen=s;window.scrollTo(0,0);
  $('nav').innerHTML=(p?[['hoy','Hoy'],['evaluar','Evaluación'],['cardio','Cardio'],['test','Test semanal'],['historia','Historial'],['perfil','Perfil'],['usuarios','Cambiar usuario']]:[['usuarios','Usuarios'],['perfil','Nuevo usuario'],['historia','Importar historial']]).map(a=>btn(a[1],"go('"+a[0]+"')",a[0]===s?'on':'')).join('');
- ({evaluar:evaluar,usuarios:users,perfil:profile,hoy:home,cardio:cardio,test:weekly,historia:historyPage})[s]();
+ ({evaluar:evaluar,usuarios:users,perfil:profile,hoy:home,cardio:cardio,test:weekly,historia:historyPage})[s]();if(s==='historia'&&p)balance15();
 }
 function profile(){
  let a=p||{sex:0,level:0,goal:0,gear:0,capacity:0,activity:0};
  app.innerHTML='<div class="grid"><section><small>Tu entrenador personal</small><h1>Fuerza a<br>tu ritmo.</h1><p>Una semana a medida, con ejercicios guiados, descansos guiados y cardio independiente.</p>'+cover()+'</section><section class="card"><small>Ficha personal · Adultos</small><h2>'+(p?'Tu perfil':'Antes de empezar')+'</h2><form id="form" class="form"><label class="wide">Nombre o alias<input required maxlength="45" name="name" value="'+esc(a.name||'')+'"></label>'+
- input('age','Edad · años','number',a.age||'',18,115)+input('weight','Peso · kg','number',a.weight||'',20,400,0.1)+input('height','Altura · cm','number',a.height||'',80,250)+pick('sex','Sexo',sex,a.sex)+pick('level','Experiencia',levels,a.level)+pick('goal','Objetivo',goals,a.goal)+pick('entorno','Equipo de partida',['Casa','Sin equipo','Objetos de casa','Gimnasio · Seleccionar todo'],a.entorno==null?(a.start?1:0):a.entorno)+'<details class="wide"><summary>Modificar equipo disponible</summary><div id="material"></div></details>'+pick('base','¿Controlas sentadillas y flexiones de rodillas sin molestias?',['Aún no o tengo dudas','Sí'],a.base||0)+pick('capacity','Paseo cómodo hoy',['Menos de 15 min','15–29 min','30 min o más'],a.capacity)+pick('activity','Cardio preferido',activities,a.activity)+
+ input('age','Edad · años','number',a.age||'',18,115)+input('weight','Peso · kg','number',a.weight||'',20,400,0.1)+input('height','Altura · cm','number',a.height||'',80,250)+pick('sex','Sexo',sex,a.sex)+pick('experiencia','Experiencia declarada',levels,a.experiencia==null?(a.level?2:0):a.experiencia)+pick('goal','Objetivo',goals,a.goal)+pick('entorno','Equipo de partida',['Casa','Sin equipo','Objetos de casa','Gimnasio · Seleccionar todo'],a.entorno==null?(a.start?1:0):a.entorno)+'<details class="wide"><summary>Modificar equipo disponible</summary><div id="material"></div></details>'+pick('base','¿Controlas sentadillas y flexiones de rodillas sin molestias?',['Aún no o tengo dudas','Sí'],a.base||0)+pick('capacity','Paseo cómodo hoy',['Menos de 15 min','15–29 min','30 min o más'],a.capacity)+pick('activity','Cardio preferido',activities,a.activity)+
  '<label class="wide">Situación actual<select name="risk" required><option value="">Elige una opción</option><option value="0">Sin molestias ni restricciones conocidas</option><option value="1">Dolor, lesión, síntomas o restricciones médicas</option></select></label><div class="wide note">El peso y el sexo se guardan para tu seguimiento. La dosis depende de tu capacidad y recuperación. Si tienes una condición que limita el ejercicio, consulta antes de iniciar el plan.</div><button class="wide">'+(p?'Guardar perfil':'Crear mi semana →')+'</button></form></section></div>';
  configurar(a);$('form').onsubmit=e=>{
- e.preventDefault();let x=values(e.target);x.name=x.name.trim();if(!x.name)return alert('Indica tu nombre o alias.');
+ e.preventDefault();let x=values(e.target);x.level=Number(x.experiencia>=2);x.name=x.name.trim();if(!x.name)return alert('Indica tu nombre o alias.');
  if(p&&x.name!==p.name&&!confirm('Cambiar el alias conservará el historial de esta misma persona. ¿Continuar?'))return;
  x.items=Array.from($('material').querySelectorAll('input:checked'),c=>c.value);x.gear=+x.items.includes('mancuernas');
- if(!p)createKey();else if(x.risk||p.risk||x.level!==p.level||x.capacity!==p.capacity||x.goal!==p.goal){delete p.eval14;p.step=0;p.bonus={};p.extra14={};p.fase=0}
+ if(!p)createKey();else if(x.risk||p.risk||x.experiencia!==p.experiencia||x.level!==p.level||x.capacity!==p.capacity||x.goal!==p.goal){delete p.eval14;p.step=0;p.bonus={};p.extra14={};p.fase=0}
  p=data.profile=Object.assign({},p||{start:today(),step:0},x);
  if(!data.tests.length)data.tests.push({date:today(),weight:p.weight,step:0,pain:0,note:'Evaluación inicial'});
  save();go(p.risk||p.eval14?'hoy':'evaluar')};
@@ -116,7 +116,7 @@ function dose(){
  const cap=resultado().marcha===2?p.capacity:0;
  let len=[10,20,plena()?60:20][cap];
  if(p.step<0)len=len===60?50:10;
- return {len,reps:Math.max(4,(p.level&&plena()?10:plena()?8:6)+Math.min(0,p.step)*2),sets:2}
+ return {len,reps:Math.max(4,(plena()?[6,8,9,10,10][p.experiencia==null?(p.level?3:1):p.experiencia]:6)+Math.min(0,p.step)*2),sets:2}
 }
 function ids(i){
  const v=resultado(),has=k=>disponibles().includes(k),list=[];
@@ -351,26 +351,27 @@ function display(){
  let next=s.parts[s.index+1];
  app.innerHTML='<div class="grid"><section><div class="card dark"><small>'+s.type+' · Paso '+(s.index+1)+' de '+s.parts.length+'</small><h2>'+u.title+'</h2>'+(u.reps?'<span class="pill">'+u.reps+' repeticiones en total</span>':'')+'<div id="clock" class="time"></div><progress id="bar" max="'+u.sec+'"></progress><p>'+u.text+'</p>'+(u.reps?'<p>La animación es orientativa. Controla la bajada sin alargarla a la fuerza. Descansa si terminas antes y no fuerces el ritmo.</p>':'')+'<div class="row">'+btn('Iniciar','toggle()')+btn(u.reps?'Serie hecha':'Siguiente','advance()')+'</div></div><p>'+(next?'Después · '+next.title+' ('+next.sec+' s)':'Último paso')+'</p><div class="row">'+btn('Terminar y registrar','finish()','light')+btn('Parar por dolor','stopPain()','light')+(u.reps?btn('Omitir serie','advance(false)','light'):'')+'</div></section><section class="card">'+(u.id!=null?'<small>'+catalog[u.id][1]+'</small>'+photo(u.id):'<h2>'+ (u.type==='pausa'?'Recupera el aliento':'Escucha a tu cuerpo')+'</h2><p>El reloj se detiene entre pasos. Pulsa Iniciar cuando estés preparado.</p>')+warning+'</section></div>';
  if(u.reps){let frame=document.createElement('iframe');frame.title=catalog[u.id][0];frame.style.cssText='width:100%;height:265px;border:0;border-radius:16px';frame.srcdoc=escena(u.id,true);$('clock').before(frame)}
- paint()
+ stageExtras(u,next);paint()
 }
 function paint(){
+ snapshot();
  let s=session,u=nowPart(),remain=Math.ceil(u.sec-s.elapsed);
  $('clock').textContent=String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0');
  $('bar').value=s.elapsed;
  let b=app.querySelector('.dark button');b.textContent=s.run?'Pausa':remain===0?'Tiempo cumplido':s.elapsed?'Continuar':'Iniciar';b.disabled=!remain
 }
 function tick(auto=false){
- let s=session;if(!s||!s.run)return;
+ let s=session;if(!s||!s.run||(auto&&document.hidden))return;
  let u=nowPart(),t=Date.now(),dt=Math.max(0,Math.min((t-s.last)/1000,u.sec-s.elapsed));s.last=t;s.elapsed+=dt;s.spent+=dt;
  if(u.type==='moderado')s.aerobic+=dt;
- if(s.elapsed>=u.sec){s.run=false;
- if(auto&&u.ruta!=null){if(navigator.vibrate)navigator.vibrate(150);s.index++;s.elapsed=0;display();if(nowPart()&&!document.hidden){s.run=true;s.last=Date.now();paint()};return}if(navigator.vibrate)navigator.vibrate(150);$('clock').setAttribute('aria-live','polite')}
+ if(s.elapsed>=u.sec){s.run=false;if(nativeClock&&!document.hidden)FuerzaAndroid.completado();
+ if(auto&&u.ruta!=null&&!document.hidden){if(!nativeClock&&navigator.vibrate)navigator.vibrate(150);s.index++;s.elapsed=0;display();if(session&&nowPart()&&!document.hidden){s.run=true;s.last=Date.now();paint()};return}if(!nativeClock&&navigator.vibrate)navigator.vibrate(150);$('clock').setAttribute('aria-live','polite')}
  paint()
 }
 setInterval(()=>tick(true),250);
-function toggle(){tick();session.run=!session.run;session.last=Date.now();paint()}
+function toggle(){tick();if(session.elapsed>=nowPart().sec)return;session.run=!session.run;session.last=Date.now();paint()}
 function advance(completed=true){
- tick();let s=session,u=nowPart();s.run=false;
+ tick();let s=session,u=nowPart();s.run=false;snapshot();
  if(u.ruta!=null&&s.elapsed<u.sec)s.salto=true;
  if(completed&&u.reps){let r=prompt('Repeticiones realizadas',u.reps);if(r===null){paint();return}if(!/^\d{1,2}$/.test(r)){alert('Indica un número entero entre 0 y 99.');paint();return}
  if(+r){
@@ -395,7 +396,7 @@ function stopPain(){
  save();session=null;go('hoy')
 }
 function finish(){
- tick();let s=session;s.run=false;
+ tick();let s=session;s.run=false;snapshot();
  app.innerHTML='<section class="card"><small>'+s.type+' · Registro</small><h2>¿Cómo te ha ido?</h2><p>'+s.sets.length+' series confirmadas · '+Math.floor(s.spent/60)+' min '+Math.floor(s.spent%60)+' s cronometrados. Ajusta los tiempos si entrenaste fuera del reloj.</p><form class="form" id="log">'+
  input('minutes','Minutos realizados','number',Math.round(s.spent/60),1,duration(s.parts))+
  input('cardio','De ellos, cardio moderado (min)','number',Math.round(s.aerobic/60),0,duration(s.parts))+
@@ -455,7 +456,7 @@ function weekly(){
  let old=(p.bonus||{})[id]||0;
  let posible=plena()&&up&&series.every(h=>h.sets.some(r=>r.id===id))&&x.capacity===p.capacity&&new Set(series.map(h=>h.date)).size>=2&&series.every(h=>h.plan&&h.plan.filter(t=>t.startsWith(catalog[id][0]+' · ')).length===h.sets.filter(r=>r.id===id).length)&&rows.every(r=>r.control&&r.reps>=r.target&&r.kg===rows[0].kg&&r.target===(p.level?10:8)+old)&&(![85,72,10,34,204,205,206].includes(id)||rows[0].kg!=null);
  bonus[id]=Math.min(4,Math.max(0,old+(posible?1:rows.some(r=>r.reps<r.target)?-1:0)));
- if(posible&&old+(p.level?10:8)<12)suben.push(catalog[id][0])
+ if(posible&&old+dose().reps<12)suben.push(catalog[id][0])
  }
  p.bonus=bonus;
  let reason=x.pain?'Pausa por molestias':decrease?'Reducir la dosis y revisar recuperación':suben.length?'Una repetición más en '+suben.join(', '):'Sin aumentos por ejercicio';
@@ -489,7 +490,7 @@ function validate(x){
  const date=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&dateAt(d,0)===d&&d<=today();
  const weight=w=>Number.isFinite(w)&&w>=20&&w<=400;
  let a=x.profile;
- if((a.bonus!=null&&(!a.bonus||typeof a.bonus!=="object"||!Object.values(a.bonus).every(v=>Number.isInteger(v)&&v>=0&&v<=4)))||x.version!==1||typeof a.name!=='string'||!date(a.start)||!num(a.age,18,115)||!num(a.height,80,250)||!weight(a.weight)||!num(a.step,-1,1)||!num(a.activity,0,2)||!num(a.goal,0,3)||!num(a.capacity,0,2)||!num(a.level,0,1)||!num(a.sex,0,3)||!num(a.gear,0,1)||!num(a.risk,0,1)||
+ if((a.bonus!=null&&(!a.bonus||typeof a.bonus!=="object"||!Object.values(a.bonus).every(v=>Number.isInteger(v)&&v>=0&&v<=4)))||x.version!==1||typeof a.name!=='string'||!date(a.start)||!num(a.age,18,115)||!num(a.height,80,250)||!weight(a.weight)||!num(a.step,-1,1)||!num(a.activity,0,2)||!num(a.goal,0,3)||!num(a.capacity,0,2)||!num(a.level,0,1)||(a.experiencia!=null&&!num(a.experiencia,0,4))||!num(a.sex,0,3)||!num(a.gear,0,1)||!num(a.risk,0,1)||
  !Array.isArray(x.tests)||!x.tests.length||!x.tests.every(t=>date(t.date)&&weight(t.weight)&&(!t.semana||(t.semana.v===1&&num(t.semana.meta,0,7)&&num(t.semana.dias,0,7)&&num(t.semana.min,0,10080)&&num(t.semana.previstas,0,100000)&&num(t.semana.hechas,0,t.semana.previstas)&&num(t.fatigue,0,2))))||
  !Array.isArray(x.sessions)||!x.sessions.every(s=>date(s.date)&&(!s.plan||(Array.isArray(s.plan)&&s.plan.every(t=>typeof t==="string")))&&num(s.minutes,0,60)&&num(s.cardio,0,s.minutes)&&num(s.effort,0,2)&&Array.isArray(s.sets)&&s.sets.every(r=>num(r.id,0,207)&&catalog[r.id]&&num(r.reps,1,99)&&(r.kg==null||(Number.isFinite(r.kg)&&r.kg>=0&&r.kg<=500))&&(r.target==null||num(r.target,1,99)))))throw Error('Datos inválidos')
 }
@@ -505,5 +506,5 @@ function users(){
 }
 function enter(i){key=keys[i];data=JSON.parse(localStorage.getItem(key));p=data.profile;go('hoy')}
 function register(){data=empty();p=null;go('perfil')}
-window.addEventListener('beforeunload',e=>{if(session){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if(session&&!nativeClock){e.preventDefault();e.returnValue=''}});
 go(Object.keys(localStorage).some(k=>k.indexOf(prefix)===0)?'usuarios':'perfil');

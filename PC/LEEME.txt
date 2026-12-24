@@ -1,8 +1,4 @@
-Fuerza 1.4 · Prueba local para adultos
-Abre index.html en Chrome y utiliza siempre la misma carpeta y perfil.
-El historial se guarda en el navegador. Exporta una copia desde Historial antes de cambiar de carpeta o borrar los datos del navegador. La copia contiene datos de salud sin cifrar.
-Crea un perfil o importa una copia. Completa Evaluación. No fuerces las pruebas ni declares resultados que no hayas obtenido.
-Hoy muestra los días del plan, el reparto muscular y las etapas de carrera si eliges esa opción. Las sesiones por intervalos se inician desde Hoy, con el día correspondiente seleccionado. Cardio sigue siendo independiente.
-La progresión depende del test semanal y de sesiones guardadas. Si te detienes, usa Pausa o Parar por dolor. No manipules el teléfono corriendo. El temporizador se pausa al ocultar la página.
-Las tareas funcionales y reglas de ajuste son experimentales. Consulta Acerca del programa para los fundamentos y sus límites.
-En Cardio selecciona Correr · marcha y carrera. Si aún no se ha activado, pulsa Activar marcha y carrera.
+FUERZA PERSONAL 1.5 · PC
+Abre index.html en Chrome o ejecuta bash iniciar.sh en Linux. Requiere WebGL 2 para el atlas. Para conservar perfiles utiliza Historial y exporta la copia JSON desde la versión anterior. Si el perfil no aparece, impórtalo en Usuarios. Guarda tus copias en privado.
+Anatomía 3D abre los 132 movimientos. Ejercicios 3D abre la referencia. Durante el descanso puedes consultar la siguiente serie sin pausar el contador. Al volver a la pestaña se actualiza la etapa actual. Las notificaciones nativas son exclusivas de Android.
+Elige Historial para ver el balance experimental por grupo. Las estimaciones no cambian cargas automáticamente. Consulta las fuentes y licencias en Acerca del programa.

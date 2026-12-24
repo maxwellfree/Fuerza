@@ -19,7 +19,7 @@ public class MainActivity extends Activity {
     private void notice(String t){ Toast.makeText(this,t,Toast.LENGTH_LONG).show(); }
     @Override public void onCreate(Bundle state){
         super.onCreate(state);
-        web=new WebView(this);
+        Aviso.channel(this);web=new WebView(this);
         if(Build.VERSION.SDK_INT>=35){
             web.setOnApplyWindowInsetsListener((v,i)->{
                 android.graphics.Insets a=i.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
@@ -40,9 +40,9 @@ public class MainActivity extends Activity {
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request){
                 String u=request.getUrl().toString();
                 if(u.startsWith(ORIGIN)){
-                    String name=u.substring(ORIGIN.length());
-                    if(name.matches("[a-zA-Z0-9_-]+[.](html|js|css|jpg)")){
-                        String mime=name.endsWith(".jpg")?"image/jpeg":name.endsWith(".js")?"application/javascript":name.endsWith(".css")?"text/css":"text/html";
+                    String name=u.substring(ORIGIN.length()).split("#",2)[0];
+                    if(name.matches("[a-zA-Z0-9_-]+[.](html|js|css|jpg)")||name.equals("vendor/LICENSE")||name.equals("vendor/LICENSE-rig.txt")||name.equals("datos/arm26.osim")){
+                        String mime=name.endsWith(".jpg")?"image/jpeg":name.endsWith(".js")?"application/javascript":name.endsWith(".css")?"text/css":name.endsWith(".html")?"text/html":"text/plain";
                         try{return new WebResourceResponse(mime,mime.equals("image/jpeg")?null:"UTF-8",getAssets().open(name));}
                         catch(IOException ignored){}
                     }
@@ -51,8 +51,9 @@ public class MainActivity extends Activity {
             }
             @Override public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest r){
                 Uri uri=r.getUrl();
+                if(uri.toString().startsWith(ORIGIN)||"about:srcdoc".equals(uri.toString())||"about:blank".equals(uri.toString()))return false;
                 if(r.isForMainFrame() && ("mailto".equals(uri.getScheme()) ||
-                    ("https".equals(uri.getScheme()) && ("www.nhs.uk".equals(uri.getHost()) || "doi.org".equals(uri.getHost()) || "www.cdc.gov".equals(uri.getHost()) || "www.mayoclinic.org".equals(uri.getHost()))))){
+                    ("https".equals(uri.getScheme()) && ("www.youtube.com".equals(uri.getHost()) || "www.rtve.es".equals(uri.getHost()) || "creativecommons.org".equals(uri.getHost()) || "github.com".equals(uri.getHost()) || "dbarchive.biosciencedbc.jp".equals(uri.getHost()) || "www.nhs.uk".equals(uri.getHost()) || "doi.org".equals(uri.getHost()) || "www.cdc.gov".equals(uri.getHost()) || "www.mayoclinic.org".equals(uri.getHost()))))){
                     try{startActivity(new Intent(Intent.ACTION_VIEW,uri));}
                     catch(ActivityNotFoundException ex){notice("No se encontró una aplicación compatible.");}
                 }
@@ -63,6 +64,40 @@ public class MainActivity extends Activity {
         web.loadUrl(ORIGIN+"index.html");
     }
     public final class FilesBridge {
+        @JavascriptInterface public void programar(long end){
+            runOnUiThread(()->{
+                if(end>System.currentTimeMillis()+86400000L)return;
+                if(!Aviso.plan(MainActivity.this,end))notice("Aviso aproximado. Activa Alarmas y recordatorios para mayor precisión.");
+                if(end>0&&!getSystemService(NotificationManager.class).areNotificationsEnabled())notice("Activa las notificaciones para recibir avisos.");
+            });
+        }
+        @JavascriptInterface public void completado(){
+            runOnUiThread(()->Aviso.notifyEnd(MainActivity.this));
+        }
+        @JavascriptInterface public void permisos(){
+            runOnUiThread(()->{
+                if(Build.VERSION.SDK_INT>=33&&checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=0){
+                    requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},15);
+                    return;
+                }
+                try{
+                    if(!Aviso.exact(MainActivity.this)){
+                        startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,Uri.parse("package:"+getPackageName())));
+                    }else{
+                        startActivity(new Intent(android.provider.Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                            .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE,getPackageName())
+                            .putExtra(android.provider.Settings.EXTRA_CHANNEL_ID,Aviso.CHANNEL));
+                    }
+                }catch(ActivityNotFoundException e){notice("Revisa los permisos de Fuerza en Ajustes.");}
+            });
+        }
+        @JavascriptInterface public void audio(){
+            runOnUiThread(()->{
+                try{startActivity(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN,Intent.CATEGORY_APP_MUSIC));}
+                catch(ActivityNotFoundException e){notice("Abre tu reproductor habitual desde el teléfono.");}
+            });
+        }
+
         @JavascriptInterface public void exportar(String json){
             runOnUiThread(()->{
                 pending=json;
@@ -110,6 +145,7 @@ public class MainActivity extends Activity {
         }).start();
     }
     @Override public void onBackPressed(){
+        if(!(ORIGIN+"index.html").equals(web.getUrl())&&web.canGoBack()){web.goBack();return;}
         web.evaluateJavascript("volverFuerza()",r->{if("false".equals(r))moveTaskToBack(true);});
     }
     @Override protected void onDestroy(){web.destroy();super.onDestroy();}

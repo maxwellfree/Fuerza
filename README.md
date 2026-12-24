@@ -8,7 +8,16 @@ Entrenador personal gratuito en español para el navegador del PC y Android 8 o 
 
 Si el navegador descarga el vídeo, abre `Fuerza.mp4` con tu reproductor. La vista previa animada es silenciosa.
 
-**Versión 1.4 · En pruebas** · [Instaladores APK](APK/) · [Guía de uso](docs/USO.md) · [Compilar en Ubuntu o Windows](docs/COMPILAR.md)
+**Versión 1.5 · En pruebas** · [Instaladores APK](APK/) · [Guía de uso](docs/USO.md) · [Compilar en Ubuntu o Windows](docs/COMPILAR.md)
+
+## Descargas de la versión 1.5
+
+- [PC · ZIP](Versiones/1.5/Fuerza_PC15.zip) · Extrae y abre Fuerza_PC15/index.html.
+- [Android · código para compilar](Versiones/1.5/Fuerza_Android_15.zip) · [Instrucciones](LEEME.txt). El APK anterior se conserva en APK. Comprueba la versión antes de instalarlo.
+
+El atlas muestra dos modelos anatómicos y el maniquí de referencia en una esquina. Necesita WebGL 2. Durante el descanso puedes ver la serie siguiente. El historial añade una estimación experimental de cumplimiento por grupo. Consulta los créditos, las licencias y las referencias en Acerca del programa.
+
+En Android, pulsa Configurar avisos del reloj durante una etapa. Revisa los permisos de notificación y alarmas. Verifica los avisos con la pantalla bloqueada en tu teléfono. El temporizador recupera la etapa actual. La compilación y prueba física de 1.5 quedan pendientes.
 
 ## Elige tu plataforma
 
