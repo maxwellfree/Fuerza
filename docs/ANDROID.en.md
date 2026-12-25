@@ -1,8 +1,8 @@
-# Android 1.6.2 · Guide
+# Android 1.6.3 · Guide
 
 Android 8 or later. Requires an up-to-date Android System WebView and WebGL 2.
 
-Choose English or Spanish on first launch. The app selector can change it later and remembers the choice. Android keeps a bottom safe area so controls remain above the system navigation buttons.
+Choose English or Spanish on first launch. The app selector can change it later and remembers the choice. On small screens, Trainer and Workout appear in separate views; a button switches between the animated model and session controls. Android keeps a bottom safe area so controls remain above the system navigation buttons.
 
 Create a profile and export it from History for backup. To import a backup, open History and select the JSON file. Stage alerts depend on notification and alarm permissions, battery settings, and phone configuration.
 

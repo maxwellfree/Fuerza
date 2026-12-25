@@ -45,7 +45,16 @@ main.wrap:has(.entreno15){max-width:none;padding:0}
 .guia15 .time{font-size:46px;margin:4px 0}
 .guia15 h2,.guia15 small{margin-bottom:4px}
 .guia15:only-child{grid-row:1/-1}
+/* Small Android screens show one training pane at a time. */
+.entreno15[data-vista="guia"]{display:block;height:100dvh}
+.entreno15[data-vista="guia"] .modeloSesion{display:none}
+.entreno15[data-vista="guia"] .guia15{height:100%;grid-row:auto;padding-top:58px}
+.entreno15[data-vista="modelo"]{display:block;height:100dvh}
+.entreno15[data-vista="modelo"] .guia15{display:none}
+.entreno15[data-vista="modelo"] .modeloSesion{display:block;width:100%;height:100%}
+.cambiarVista15{display:block;position:fixed;z-index:20;top:max(8px,env(safe-area-inset-top));right:10px;padding:9px 13px;border-radius:10px;box-shadow:0 2px 9px #0003}
 }
+@media(min-width:981px){.cambiarVista15{display:none}}
 body:has(#estudio3d[open]){--lateral:clamp(370px,29vw,490px);padding-left:calc(100% - var(--lateral))}
 #estudio3d[open]{position:fixed;inset:0 auto 0 0;margin:0;width:calc(100% - var(--lateral));height:100dvh}
 body:has(#estudio3d[open]) .wrap{padding:14px}

@@ -1,4 +1,4 @@
-# Fuerza Personal · PC 1.6 / Android 1.6.2
+# Fuerza Personal · PC 1.6 / Android 1.6.3
 
 **Choose your language / Elige tu idioma: [English](#english) · [Español](#español)**
 
@@ -7,7 +7,7 @@ A free strength and cardio trainer for PC and Android. The app includes 132 stre
 ## English
 
 - [Open the PC app](PC/index.html) or read the [PC guide](docs/PC.en.md).
-- [Android 1.6.2 source project](app/) · [Android guide](docs/ANDROID.en.md) · [Build instructions](docs/COMPILAR.en.md).
+- [Android 1.6.3 source project](app/) · [Android guide](docs/ANDROID.en.md) · [Build instructions](docs/COMPILAR.en.md).
 - [Using the app](docs/USO.en.md).
 - [Physics, assumptions, and limits](docs/FISICA.en.md).
 
@@ -18,7 +18,7 @@ Android starts with a language choice. On PC, use the language selector in the a
 Entrenador gratuito de fuerza y cardio para PC y Android. Incluye 132 ejercicios de fuerza, cuatro movimientos de cardio, atlas anatómico 3D, ángulos de las articulaciones que cambian y estimaciones sincronizadas de los momentos gravitatorios externos.
 
 - [Abrir la app de PC](PC/index.html) · [Guía para PC](docs/PC.es.md).
-- [Proyecto fuente de Android 1.6.2](app/) · [Guía de Android](docs/ANDROID.es.md) · [Instrucciones para compilar](docs/COMPILAR.es.md).
+- [Proyecto fuente de Android 1.6.3](app/) · [Guía de Android](docs/ANDROID.es.md) · [Instrucciones para compilar](docs/COMPILAR.es.md).
 - [Uso del programa](docs/USO.es.md).
 - [Física, supuestos y límites](docs/FISICA.es.md).
 

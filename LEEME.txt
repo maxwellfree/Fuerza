@@ -1,19 +1,15 @@
-FUERZA PERSONAL · PC 1.6 · ANDROID 1.6.2
+FUERZA PERSONAL · PC 1.6 · ANDROID 1.6.3
 
-ESPAÑOL
-App bilingüe para PC y Android. Elige español o inglés desde el selector del programa; Android muestra la elección en la bienvenida. PC incluye 132 ejercicios de fuerza y 4 movimientos de cardio, atlas 3D y estimaciones mecánicas. Android requiere Android 8 o posterior y WebView actualizado.
+English below. Fuerza is a bilingual local training and anatomy application. PC 1.6 and Android 1.6.3 source projects are included. No APK is included.
 
-Guías bilingües en docs/: PC.es/en, ANDROID.es/en, COMPILAR.es/en, USO.es/en y FISICA.es/en. El README enlaza ambos idiomas.
+In Android, small screens show Trainer or Workout one at a time; a button switches between them. The PC and web layouts remain unchanged.
 
-Android: usa JDK 17 o 21 y Android SDK Platform 36. Ejecuta `sh generar.sh` en Linux o `GENERAR.bat` en Windows. El APK debug se crea en `Fuerza-Personal.apk`. El repositorio no publica instalables ni claves de firma.
+See README.md and docs/ for the Spanish and English guides.
 
-Los perfiles se guardan en el dispositivo. Exporta una copia privada antes de actualizar. El modelo mecánico es una estimación estática experimental; consulta FISICA en ambos idiomas para sus supuestos y límites.
+FUERZA PERSONAL · PC 1.6 · ANDROID 1.6.3
 
-ENGLISH
-Bilingual PC and Android app. Choose English or Spanish with the app selector; Android asks on its welcome screen. PC includes 132 strength exercises, 4 cardio movements, a 3D atlas, and mechanical estimates. Android requires Android 8 or later and an up-to-date WebView.
+Fuerza es una aplicación local bilingüe de entrenamiento y anatomía. Se incluyen las fuentes para PC 1.6 y Android 1.6.3. No se incluye APK.
 
-Bilingual guides are in docs/: PC.es/en, ANDROID.es/en, COMPILAR.es/en, USO.es/en, and FISICA.es/en. The README links both languages.
+En Android, las pantallas pequeñas muestran Entrenador o Entrenamiento de uno en uno; un botón alterna entre ambos. La distribución de PC y web se conserva.
 
-Android: use JDK 17 or 21 and Android SDK Platform 36. Run `sh generar.sh` on Linux or `GENERAR.bat` on Windows. The debug APK is written as `Fuerza-Personal.apk`. This repository does not publish installable APKs or signing keys.
-
-Profiles are stored on the device. Export a private backup before updating. The mechanics model is an experimental static estimate; see FISICA in either language for assumptions and limits.
+Consulta README.md y docs/ para las ayudas en español e inglés.

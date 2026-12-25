@@ -7,7 +7,7 @@ const today=()=>iso(new Date()),dateAt=(s,n)=>{let d=new Date(s+'T12:00:00');d.s
 const diff=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/86400000);
 const fmt=s=>new Date(s+'T12:00:00').toLocaleDateString(localStorage.getItem('fuerza.lang')==='en'?'en-US':'es-ES',{day:'numeric',month:'short',year:'numeric'});
 const empty=()=>({version:1,profile:null,tests:[],sessions:[]});
-let data=empty(),p=null,session=null,screen='',chosen=0;
+let data=empty(),p=null,session=null,screen='',chosen=0,vistaMovil15='guia';
 const last=()=>data.tests[data.tests.length-1],save=()=>{try{localStorage.setItem(key,JSON.stringify(data))}catch(e){alert('No se pudo guardar en el teléfono. Exporta una copia desde Historial.');throw e}};
 const btn=(s,a,c='')=>'<button type="button" class="'+c+'" onclick="'+a+'">'+s+'</button>';
 const input=(name,label,type,val,min,max,step=1)=>'<label>'+label+'<input required name="'+name+'" type="'+type+'" value="'+esc(val)+'" min="'+min+'" max="'+max+'" step="'+step+'"></label>';
@@ -394,6 +394,14 @@ function start(parts,type){
  display()
 }
 const nowPart=()=>session.parts[session.index];
+function alternarVistaMovil15(){
+ const root=app.querySelector('.entreno15'),button=app.querySelector('.cambiarVista15');
+ if(!root||!button)return;
+ vistaMovil15=vistaMovil15==='guia'?'modelo':'guia';
+ root.dataset.vista=vistaMovil15;
+ const en=document.documentElement.lang==='en';
+ button.textContent=vistaMovil15==='guia'?(en?'View trainer':'Ver entrenador'):(en?'View workout':'Ver entrenamiento');
+}
 function abrirAcerca15(){
  if(session?.run)toggle();
  const dialogo=$('acerca');
@@ -421,7 +429,9 @@ function display(){
   (u.type==='pausa'&&next?'<p>La vista muestra el siguiente movimiento.</p>'+(next.reps?'<b>'+next.reps+' repeticiones</b>':'')+'<p>'+esc(next.text)+'</p>':'')+
   (u.reps?'<p>La animación es orientativa. Controla la bajada y descansa si terminas antes.</p>':'')+
   '</div>'+btn('Acerca de','abrirAcerca15()','light acerca15')+warning+'</section>';
- app.innerHTML='<div class="entreno15">'+ejemplo+guia+'</div>';
+ const en=document.documentElement.lang==='en';
+ const cambiar=vistaMovil15==='guia'?(en?'View trainer':'Ver entrenador'):(en?'View workout':'Ver entrenamiento');
+ app.innerHTML='<div class="entreno15" data-vista="'+vistaMovil15+'">'+ejemplo+guia+btn(cambiar,'alternarVistaMovil15()','cambiarVista15')+'</div>';
  stageExtras(u,next);
  paint()
 }
