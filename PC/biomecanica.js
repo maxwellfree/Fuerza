@@ -121,3 +121,37 @@ function momentos(p,otro,tipo,kg,d,m=medidas15()){
 }
  const pares=resolver();pares.palancas=palancas;return pares
 }
+
+// Momentos externos gravitatorios por articulación, con masas segmentarias orientativas.
+// Se proyecta el momento sobre un eje local de flexión estimado por la pose.
+function momentosArticulares15(p,kg,tipo,d){
+ const g=new THREE.Vector3(0,-9.8066,0),zero=new THREE.Vector3(1,0,0);
+ const mid=(a,b,t)=>a.clone().lerp(b,t == null ? 0.5 : t),unit=v=>v.clone().normalize();
+ const axis=(a,b,c)=>{const v=b.clone().sub(a).cross(c.clone().sub(b));return v.lengthSq()<1e-8?zero.clone():v.normalize()};
+ const sh=p.sh,el=p.el,w=p.w,hand=p.hand||p.w,hip=p.hip,k=p.k,a=p.a,fu=p.fu;
+ const masses={upper:[mid(sh,el,.44),1.864572],fore:[mid(el,w,.43),1.534315],hand:[mid(w,hand,.5),.44],thigh:[mid(hip,k,.43),7],shank:[mid(k,a,.43),3.3],foot:[mid(a,fu,.5),1],trunk:[mid(hip,sh,.5),30]};
+ const loadPoint=()=>{
+  if(tipo==='pierna')return a.clone().add(unit(a.clone().sub(k)).multiplyScalar(d));
+  if(tipo==='tronco'||tipo==='apoyo')return hip.clone().lerp(sh,.6).add(unit(sh.clone().sub(hip)).multiplyScalar(d));
+  if(tipo==='rodilla')return k.clone();
+  if(tipo==='mano')return w.clone();
+  return hand.clone().add(unit(hand.clone().sub(w)).multiplyScalar(d));
+ };
+ const lp=loadPoint(),load=Math.max(0,kg||0);
+ function torque(joint,ax,segments,withLoad){
+  let t=0;
+  for(const name of segments){const cm=masses[name][0],mass=masses[name][1],r=cm.clone().sub(joint),tau=r.cross(g.clone().multiplyScalar(mass));t+=tau.dot(ax)}
+  if(withLoad){const tau=lp.clone().sub(joint).cross(g.clone().multiplyScalar(load));t+=tau.dot(ax)}
+  return Math.abs(t)
+ }
+ const shoulderAxis=axis(hip,sh,el),elbowAxis=axis(sh,el,w),wristAxis=axis(el,w,hand),legAxis=axis(hip,k,a),footAxis=axis(k,a,fu),hipAxis=axis(sh,hip,k);
+ return [
+  ['Muñeca',torque(w,wristAxis,['hand'],tipo==='mano'||tipo==='brazo')],
+  ['Codo',torque(el,elbowAxis,['fore','hand'],tipo==='mano'||tipo==='brazo')],
+  ['Hombro',torque(sh,shoulderAxis,['upper','fore','hand'],tipo==='mano'||tipo==='brazo')],
+  ['Tobillo',torque(a,footAxis,['foot'],tipo==='rodilla'||tipo==='pierna')],
+  ['Rodilla',torque(k,legAxis,['shank','foot'],tipo==='rodilla'||tipo==='pierna')],
+  ['Cadera',torque(hip,hipAxis,['thigh','shank','foot','trunk'],tipo==='pierna'||tipo==='apoyo'||tipo==='tronco')],
+  ['Tronco · cadera',torque(hip,hipAxis,['trunk'],tipo==='tronco'||tipo==='apoyo')]
+ ];
+}

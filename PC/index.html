@@ -1,36 +1,36 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fuerza · PC 1.5</title>
+<title>Fuerza · PC 1.6</title>
 <link rel="stylesheet" href="estilo.css">
-<div id="entrada15" onclick="this.remove()"><svg viewBox="0 0 160 80" stroke="#c6e776" stroke-width="9" stroke-linecap="round"><path d="M12 40H148M26 23V57M42 12V68M118 12V68M134 23V57"/></svg><b>FUERZA</b><small>ENTRENADOR PERSONAL · 1.5</small></div><header><div class="wrap"><a class="brand" href="atlas.html" title="Abrir el atlas" onclick="openAtlas();return false"><i>///</i> FUERZA</a><button class="light acerca15" type="button" onclick="abrirAcerca15()">Acerca de</button><nav id="nav"></nav></div></header>
+<div id="entrada15" onclick="this.remove()"><svg viewBox="0 0 160 80" stroke="#c6e776" stroke-width="9" stroke-linecap="round"><path d="M12 40H148M26 23V57M42 12V68M118 12V68M134 23V57"/></svg><b>FUERZA</b><small>ENTRENADOR PERSONAL · 1.6</small></div><header><div class="wrap"><a class="brand" href="atlas.html" title="Abrir el atlas" onclick="openAtlas();return false"><i>///</i> FUERZA</a><button class="light acerca15" type="button" onclick="abrirAcerca15()">Acerca de</button><nav id="nav"></nav></div></header>
 <main class="wrap" id="app"></main>
 <footer class="wrap"><button class="light" type="button" onclick="abrirAcerca15()">Acerca del programa</button></footer>
 <dialog id="acerca" aria-labelledby="titulo-acerca">
-<div class="cabecera15"><div><small>FUERZA · PC 1.5</small><h2 id="titulo-acerca">Acerca de Fuerza</h2></div><form method="dialog"><button autofocus>Cerrar</button></form></div>
+<div class="cabecera15"><div><small>FUERZA · PC 1.6</small><h2 id="titulo-acerca">Acerca de Fuerza</h2></div><form method="dialog"><button autofocus>Cerrar</button></form></div>
 <p>Entrenador personal con 132 ejercicios de fuerza y cuatro movimientos de cardio. Los perfiles y el historial se guardan en este navegador.</p>
 <div><strong>Programado por Enrique Manuel Moreno Perez</strong> (<a href="mailto:em.moreno@upm.es">em.moreno@upm.es</a>)</div>
 <p class="note">Versión experimental para adultos. Las simulaciones y el perfil de carga no sustituyen una valoración individual ni predicen lesiones.</p>
 <details class="refs"><summary>Entrenamiento, cardio y perfil de carga</summary>
 <article><h3>Guías consultadas</h3><p>Centers for Disease Control and Prevention (CDC) · <a href="https://www.cdc.gov/physical-activity-basics/guidelines/adults.html" target="_blank" rel="noopener">Actividad física</a> · <a href="https://www.cdc.gov/physical-activity-basics/measuring/index.html" target="_blank" rel="noopener">Intensidad</a></p><p>Mayo Clinic · <a href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/weight-training/art-20045842" target="_blank" rel="noopener">Técnica y precauciones en el entrenamiento con pesas</a></p>
 <p>National Health Service (NHS) · <a href="https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan/" target="_blank" rel="noopener noreferrer">Couch to 5K</a>. Su alternancia de marcha y carrera inspiró los intervalos adaptados de Fuerza.</p></article>
-<article><h3>Decisiones de diseño de PC15</h3>
+<article><h3>Decisiones de diseño de PC16</h3>
 <p>El bloque de fuerza incluye 60 minutos de series y descansos. El calentamiento y la vuelta a la calma añaden 10 y 5 minutos. El usuario elige la duración del cardio independiente.</p>
 <p>La referencia de peso compara las tres últimas sesiones del ejercicio en 28 días, en fechas distintas. Exige coincidencia de kilos, series y objetivo de repeticiones, técnica estable, margen declarado y ausencia de dolor o esfuerzo alto. También se revisan la recuperación y las series actuales.</p>
 <p>Estos criterios son experimentales. El programa no aumenta automáticamente el peso. La estimación bayesiana de cumplimiento resume series registradas y no mide la probabilidad de lesión.</p></article></details>
 <details class="refs"><summary>Medidas corporales, palancas y simulación</summary>
 <article><h3>Proporciones corporales</h3>
-<p>Referencia antropométrica consultada · Irving P. Herman, <cite>Physics of the Human Body</cite>, Springer, capítulo 1. PC15 da prioridad a las medidas personales. Si faltan, usa aproximaciones según la estatura.</p>
+<p>Referencia antropométrica consultada · Irving P. Herman, <cite>Physics of the Human Body</cite>, Springer, capítulo 1. PC16 da prioridad a las medidas personales. Si faltan, usa aproximaciones según la estatura.</p>
 <p>Los coeficientes del programa son 18,6 % para brazo, 14,6 % para antebrazo, 24,5 % para muslo, 24,6 % para rodilla a tobillo y 28,8 % para tronco. Las distancias funcionales hasta el agarre y el antepié se aproximan con el 4 % y el 9 %.</p></article>
 <article><h3>Qué calcula el atlas</h3>
-<p>La postura animada y las longitudes determinan las distancias perpendiculares a la gravedad. PC15 suma los momentos de las cargas y segmentos considerados y presenta su magnitud en N·m. Usa parámetros de Arm26 para el brazo y masas ilustrativas para las otras regiones.</p>
-<p>El cálculo estático omite aceleraciones, fuerzas internas, tensión de cables y reacciones de apoyo. Los colores identifican estructuras anatómicas y no cuantifican activación muscular. Las trayectorias de marcha, bicicleta, elíptica y trote se generan en PC15.</p></article></details>
+<p>La postura animada sitúa los centros de masa y aproxima los ejes articulares. PC16 calcula por separado el momento externo de gravedad en muñeca, codo, hombro, tobillo, rodilla, cadera y tronco, mediante τ = r × (m·g), y muestra la proyección absoluta sobre cada eje en N·m. Usa masas de referencia por segmento y una carga configurable según el tipo de ejercicio.</p>
+<p>El modelo omite aceleraciones, pares musculares internos, fuerzas de máquinas y cables y reacciones de apoyo. Por ello, las cifras no equivalen a fuerza muscular ni predicen lesión. Los ángulos describen la geometría del maniquí; no son mediciones clínicas. Los colores no cuantifican activación muscular. Las hipótesis y límites están descritos en FISICA.md.</p></article></details>
 <details class="refs" id="agradecimientos">
 <summary>Modelos 3D, herramientas, licencias y agradecimientos</summary>
 <p>Agradecemos a las personas y comunidades que comparten su trabajo en abierto. Sus proyectos nos sirven de referencia para estudiar cómo mostrar mejor el movimiento y los músculos que intervienen en cada ejercicio.</p>
-<article><h3>Material utilizado en la versión 1.5</h3>
+<article><h3>Material utilizado en la versión 1.6</h3>
 <p>Human Muscle Rig 1.1.1 © 2026 Robin Neubauer. Modelos masculino y femenino adaptados en postura, movimiento y color. Derivados de BodyParts3D © The Database Center for Life Science. Ambos bajo <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. <a href="vendor/LICENSE-rig.txt" target="_blank" rel="noopener noreferrer">Código del rig · MIT</a>.</p>
 <p>Three.js r169, OrbitControls y GLTFLoader © 2010–2024 autores de Three.js. <a href="vendor/LICENSE" target="_blank" rel="noopener noreferrer">Licencia MIT</a>.</p>
-<p>Arm26 · Equipo de OpenSim (J. Reinbolt, A. Seth, A. Habib y S. Hamner), a partir del modelo de Kate Holzbaur. <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>. Parámetros adaptados para el laboratorio de brazo. PC15 utiliza parámetros del <a href="datos/arm26.osim" target="_blank" rel="noopener noreferrer">archivo local Arm26</a> sin ejecutar OpenSim.</p>
+<p>Arm26 · Equipo de OpenSim (J. Reinbolt, A. Seth, A. Habib y S. Hamner), a partir del modelo de Kate Holzbaur. <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>. Parámetros adaptados para el laboratorio de brazo. PC16 utiliza parámetros del <a href="datos/arm26.osim" target="_blank" rel="noopener noreferrer">archivo local Arm26</a> sin ejecutar OpenSim.</p>
 <p>Las sugerencias de la evaluación de la aplicación de entrenamiento de fuerza v3 orientaron la vista previa, el temporizador y el seguimiento por grupos. Gracias a quienes probaron Fuerza. <a href="https://www.rtve.es/play/radio/" target="_blank" rel="noopener noreferrer">RTVE Play Radio</a> y <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a> son enlaces externos opcionales.</p></article><article><h3>Proyectos de referencia</h3>
 <p><a href="https://github.com/robin38n/human-muscle-rig" target="_blank" rel="noopener noreferrer">Human Muscle Rig</a> · Robin Neubauer. Modelos anatómicos articulados para explorar el movimiento de músculos y huesos.</p>
 <p><a href="https://github.com/AssiamahS/opengym3d" target="_blank" rel="noopener noreferrer">OpenGym3D</a> · SylvesterAssiamahGK y colaboradores. Representación de ejercicios mediante animaciones tridimensionales.</p>

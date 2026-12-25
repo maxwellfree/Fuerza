@@ -1,9 +1,9 @@
-FUERZA PERSONAL · ANDROID 1.6.0 · Código fuente
-Identificador ws.moreno.fuerza.personal · versionCode 8
+FUERZA PERSONAL · ANDROID 1.6.1 · Código fuente
+Identificador ws.moreno.fuerza.personal · versionCode 9
 Android 8.0 o posterior. El atlas necesita Android System WebView actualizado y WebGL 2.
 
 PREPARACIÓN
-Descomprime el ZIP y trabaja desde la carpeta Fuerza_Android_151.
+Descomprime el ZIP y trabaja desde la carpeta Fuerza_Android_16.
 Instala JDK 17 o 21 y Android SDK Platform 36. La primera preparación y compilación requieren Internet. No se incluyen SDK, claves de firma, APK ni datos de usuarios.
 Gradle 8.11.1 y Android Gradle Plugin 8.10.1. El archivo Preparar.java descarga el iniciador oficial de Gradle y comprueba su SHA-256. Los scripts de compilación ya ejecutan este paso.
 

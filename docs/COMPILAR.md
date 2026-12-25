@@ -1,39 +1,27 @@
-# Compilar Fuerza Personal 1.4
+# Compilar Fuerza Personal Android 1.6.1
 
-[Inicio](../README.md) · [Instaladores](../APK/) · [Uso](USO.md)
+El proyecto de Android está en la raíz del repositorio. Usa JDK 17 o 21, Android SDK Platform 36, Android Gradle Plugin 8.10.1 y Gradle 8.11.1. La primera preparación y compilación requieren conexión para descargar Gradle y las dependencias.
 
-El proyecto usa Android SDK Platform 36, Android Gradle Plugin 8.10.1 y Gradle 8.11.1. Usa JDK 21 o 17. La primera compilación requiere conexión a Internet. El iniciador incluido descarga el archivo de arranque de Gradle y verifica su suma SHA-256.
+## Linux
 
-## Ubuntu
+Con el SDK en `~/Android/Sdk`:
 
-En Android Studio, abre SDK Manager e instala Android SDK Platform 36. Los comandos siguientes suponen JDK 21 y la ubicación habitual del SDK. Si has descargado el ZIP de GitHub, descomprímelo y abre un terminal dentro de la carpeta que contiene `generar.sh`. Si prefieres Git, descarga el proyecto así:
-
-```bash
-git clone https://github.com/maxwellfree/Fuerza.git
-cd Fuerza
-```
-
-Desde la raíz del proyecto ejecuta
-
-```bash
+```sh
 export ANDROID_HOME="$HOME/Android/Sdk"
-export JAVA_HOME="/usr/lib/jvm/java-21-openjdk-amd64"
+export JAVA_HOME="/usr/lib/jvm/java-17-openjdk-amd64"
 sh generar.sh
 ```
 
-Busca el mensaje **BUILD SUCCESSFUL** y el archivo `Fuerza-Personal.apk` en la raíz.
+También es válido JDK 21. El script comprueba y prepara el iniciador de Gradle, compila la variante debug y deja `Fuerza-Personal.apk` en la raíz del proyecto.
 
 ## Windows
 
-Descomprime el proyecto. Configura JAVA_HOME para el JDK y ANDROID_HOME para el SDK de Android. Ejecuta `GENERAR.bat`. Si falla, ábrelo desde una consola para ver el mensaje completo.
+Define `JAVA_HOME` para JDK 17 o 21 y `ANDROID_HOME` para el SDK con Platform 36. Ejecuta `GENERAR.bat` desde la raíz del proyecto.
 
-## Diagnóstico
+## Android Studio
 
-- **Falta Platform 36**. Comprueba que exista `$ANDROID_HOME/platforms/android-36/android.jar`.
-- **Java incorrecto**. Comprueba `"$JAVA_HOME/bin/java" -version` y `"$JAVA_HOME/bin/javac" -version`.
-- **Avisos de API obsoleta**. Revisa el resultado final. Los avisos por sí solos no implican que haya fallado la compilación.
-- **No se instala sobre una versión anterior**. Verifica que el identificador sea `ws.moreno.fuerza.personal`, la firma coincida y el código de versión sea compatible. Esta edición utiliza versionCode 5. Para continuar una instalación de pruebas usa la misma cuenta del equipo que la firmó y conserva su clave de depuración.
+Ejecuta `java Preparar.java` desde la raíz con el JDK configurado. Abre esa misma carpeta, sincroniza Gradle y compila `app`.
 
-## Antes de compartir
+## Publicación y actualización
 
-Prueba la creación de un perfil ficticio, las animaciones 3D, los cambios de intervalo, el botón Atrás y la exportación e importación de una copia de prueba. Sigue las [instrucciones de publicación](../APK/README.md).
+El código fuente usa `applicationId ws.moreno.fuerza.personal`, `versionName 1.6.1` y `versionCode 9`. El APK debug no está firmado para distribución. Para actualizar una instalación existente, la compilación debe usar la misma firma. Exporta los perfiles antes de instalar y verifica la importación en un perfil de prueba.

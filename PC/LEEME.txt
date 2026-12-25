@@ -1,4 +1,4 @@
-FUERZA PERSONAL 1.5 · PC
+FUERZA PERSONAL 1.6 · PC
 Abre index.html en Chrome o ejecuta bash iniciar.sh en Linux. Requiere WebGL 2 para el atlas. Para conservar perfiles utiliza Historial y exporta la copia JSON desde la versión anterior. Si el perfil no aparece, impórtalo en Usuarios. Guarda tus copias en privado.
 El atlas se abre al iniciar. Elige Cardio en el filtro para ver marcha, bicicleta y elíptica. El entrenador aparece junto al atlas. Pulsa Ver solo el entrenador para ocultar el atlas y FUERZA para recuperarlo. Durante la sesión se muestran juntos el movimiento, las instrucciones y el reloj. Las 132 fichas de fuerza conservan la referencia. Las animaciones de cardio son ilustrativas y tienen controles independientes del reloj. Durante el descanso puedes consultar la siguiente serie sin pausar el contador. Al volver a la pestaña se actualiza la etapa actual. Las notificaciones nativas son exclusivas de Android.
 Elige Historial para ver el balance experimental por grupo. Las estimaciones no cambian cargas automáticamente. Consulta las fuentes y licencias en Acerca del programa.
