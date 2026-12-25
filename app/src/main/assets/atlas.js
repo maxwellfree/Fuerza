@@ -130,16 +130,16 @@ async function init({meta,glb}){
  $('original').hidden=cardio||compacto||$('ver').textContent==='Mostrar maniquí';
  $('ver').hidden=$('esquina').hidden=cardio;
  if(!cardio&&!compacto&&!$('ref').srcdoc)$('ref').srcdoc=referenciaHTML;
- $('titulo').textContent=x.id+' · '+x.nombre;$('detalle').textContent=x.grupo+' · '+q[3]+' · '+q[7];
+ const en=window.FuerzaIdioma15?.name(x.id);$('titulo').textContent=x.id+' · '+(en||x.nombre);$('detalle').textContent=(window.FuerzaIdioma15?.translate(x.grupo)||x.grupo)+' · '+(window.FuerzaIdioma15?.translate(q[3])||q[3])+' · '+(window.FuerzaIdioma15?.translate(q[7])||q[7]);
  $('estado').textContent=['D024','D026','C001','C004'].includes(x.id)?'⚠ Revisar salto angular del brazo a cámara lenta':'';
  mapa.atlas=etiquetas(meta,i);$('ms').replaceChildren();
  ['Todos',...mapa.atlas.map(g=>g[0])].forEach((s,n)=>{const b=document.createElement('button');b.textContent=s;if(n){const dot=document.createElement('em');dot.style.background=tintas[n-1];b.prepend(dot)}b.onclick=()=>color(n-1);$('ms').append(b)});
  if(!cardio)configurar();chart();color(-1);reset()
  }
 
- for(const g of new Set(db.map(x=>x.grupo)))$('grupo').add(new Option(g,g));
+ for(const g of new Set(db.map(x=>x.grupo)))$('grupo').add(new Option(window.FuerzaIdioma15?.translate(g)||g,g));
  const f=$('ficha');
- function filter(){f.length=0;db.forEach((x,n)=>{const s=x.id+' · '+x.nombre;if((!$('grupo').value||$('grupo').value===x.grupo)&&s.toLowerCase().includes($('buscar').value.toLowerCase()))f.add(new Option(s,n))});
+ function filter(){f.length=0;db.forEach((x,n)=>{const nm=window.FuerzaIdioma15?.name(x.id)||x.nombre,s=x.id+' · '+nm;if((!$('grupo').value||$('grupo').value===x.grupo)&&s.toLowerCase().includes($('buscar').value.toLowerCase()))f.add(new Option(s,n))});
  if(!f.length){$('estado').textContent='Sin coincidencias. Se mantiene la ficha anterior.';return}
  f.value=i;if(f.selectedIndex<0)f.selectedIndex=0;show()}
  $('grupo').onchange=$('buscar').oninput=filter;f.onchange=show;

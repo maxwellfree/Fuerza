@@ -8,7 +8,8 @@ public final class Aviso extends BroadcastReceiver {
         return Build.VERSION.SDK_INT<31 || c.getSystemService(AlarmManager.class).canScheduleExactAlarms();
     }
     static void channel(Context c){
-        NotificationChannel ch=new NotificationChannel(CHANNEL,"Final de etapa",NotificationManager.IMPORTANCE_HIGH);
+        String lang=c.getSharedPreferences("fuerza",0).getString("lang","es");
+        NotificationChannel ch=new NotificationChannel(CHANNEL,"en".equals(lang)?"Stage complete":"Final de etapa",NotificationManager.IMPORTANCE_HIGH);
         ch.enableVibration(true);
         ch.setVibrationPattern(new long[]{0,250,140,300});
         c.getSystemService(NotificationManager.class).createNotificationChannel(ch);
@@ -35,8 +36,9 @@ public final class Aviso extends BroadcastReceiver {
     }
     static void notifyEnd(Context c){
         PendingIntent open=PendingIntent.getActivity(c,16,new Intent(c,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP),PendingIntent.FLAG_IMMUTABLE);
+        boolean en="en".equals(c.getSharedPreferences("fuerza",0).getString("lang","es"));
         Notification n=new Notification.Builder(c,CHANNEL).setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-            .setContentTitle("Fuerza · Tiempo cumplido").setContentText("Abre el entrenador para revisar el siguiente paso.")
+            .setContentTitle(en?"Fuerza · Time is up":"Fuerza · Tiempo cumplido").setContentText(en?"Open the trainer to review the next step.":"Abre el entrenador para revisar el siguiente paso.")
             .setContentIntent(open).setAutoCancel(true).setOnlyAlertOnce(true).build();
         try{c.getSystemService(NotificationManager.class).notify(15,n);}catch(SecurityException ignored){}
     }

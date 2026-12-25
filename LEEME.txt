@@ -1,34 +1,19 @@
-FUERZA PERSONAL · ANDROID 1.6.1 · Código fuente
-Identificador ws.moreno.fuerza.personal · versionCode 9
-Android 8.0 o posterior. El atlas necesita Android System WebView actualizado y WebGL 2.
+FUERZA PERSONAL · PC 1.6 · ANDROID 1.6.2
 
-PREPARACIÓN
-Descomprime el ZIP y trabaja desde la carpeta Fuerza_Android_16.
-Instala JDK 17 o 21 y Android SDK Platform 36. La primera preparación y compilación requieren Internet. No se incluyen SDK, claves de firma, APK ni datos de usuarios.
-Gradle 8.11.1 y Android Gradle Plugin 8.10.1. El archivo Preparar.java descarga el iniciador oficial de Gradle y comprueba su SHA-256. Los scripts de compilación ya ejecutan este paso.
+ESPAÑOL
+App bilingüe para PC y Android. Elige español o inglés desde el selector del programa; Android muestra la elección en la bienvenida. PC incluye 132 ejercicios de fuerza y 4 movimientos de cardio, atlas 3D y estimaciones mecánicas. Android requiere Android 8 o posterior y WebView actualizado.
 
-LINUX
-Con el SDK en la ruta habitual y el JDK instalado, ejecuta desde la carpeta del proyecto
-  sh generar.sh
-Si el SDK está en otra carpeta, define ANDROID_HOME y, si hace falta, JAVA_HOME antes de ejecutar el script.
+Guías bilingües en docs/: PC.es/en, ANDROID.es/en, COMPILAR.es/en, USO.es/en y FISICA.es/en. El README enlaza ambos idiomas.
 
-WINDOWS
-Con Android Studio y el SDK instalados, ejecuta GENERAR.bat. Si usas rutas distintas de las habituales, define JAVA_HOME y ANDROID_HOME.
+Android: usa JDK 17 o 21 y Android SDK Platform 36. Ejecuta `sh generar.sh` en Linux o `GENERAR.bat` en Windows. El APK debug se crea en `Fuerza-Personal.apk`. El repositorio no publica instalables ni claves de firma.
 
-ANDROID STUDIO
-Antes de abrir el proyecto por primera vez, ejecuta desde su carpeta con un JDK 17 o 21
-  java Preparar.java
-Abre la carpeta que contiene settings.gradle. Sincroniza Gradle y compila el módulo app.
+Los perfiles se guardan en el dispositivo. Exporta una copia privada antes de actualizar. El modelo mecánico es una estimación estática experimental; consulta FISICA en ambos idiomas para sus supuestos y límites.
 
-SALIDA
-Los scripts generan Fuerza-Personal.apk en la raíz del proyecto. Es una compilación debug. Android Studio y Gradle dejan el APK debug en app/build/outputs/apk/debug/app-debug.apk.
+ENGLISH
+Bilingual PC and Android app. Choose English or Spanish with the app selector; Android asks on its welcome screen. PC includes 132 strength exercises, 4 cardio movements, a 3D atlas, and mechanical estimates. Android requires Android 8 or later and an up-to-date WebView.
 
-ACTUALIZACIÓN
-Antes de actualizar, exporta cada perfil desde Historial. Para actualizar la app instalada necesitas la misma firma. Si las firmas difieren, no desinstales sin una copia de los datos. Los perfiles de PC se transfieren mediante exportación e importación JSON.
+Bilingual guides are in docs/: PC.es/en, ANDROID.es/en, COMPILAR.es/en, USO.es/en, and FISICA.es/en. The README links both languages.
 
-PRUEBA EN EL TELÉFONO
-Comprueba el atlas en vertical y horizontal, los dos modelos, la marcha, bicicleta, elíptica y trote. Prueba una serie, el aviso de carga, la pausa, Acerca de y el regreso desde el botón Atrás.
-Durante una etapa usa Configurar avisos del reloj para revisar notificaciones, alarmas y el canal Final de etapa. Comprueba un intervalo corto con pantalla bloqueada. Los permisos, el ahorro de batería y No molestar pueden limitar los avisos. Un reinicio o una parada forzada pueden cancelarlos.
-Comprueba que se recupera una etapa pendiente y que se puede exportar e importar un perfil de prueba. El perfil de carga es experimental y no predice lesiones.
+Android: use JDK 17 or 21 and Android SDK Platform 36. Run `sh generar.sh` on Linux or `GENERAR.bat` on Windows. The debug APK is written as `Fuerza-Personal.apk`. This repository does not publish installable APKs or signing keys.
 
-PC16 incluye una zona inferior adicional en el panel desplazable para que los controles queden accesibles sobre la navegación del sistema Android.
+Profiles are stored on the device. Export a private backup before updating. The mechanics model is an experimental static estimate; see FISICA in either language for assumptions and limits.

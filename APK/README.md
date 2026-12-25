@@ -1,5 +1,5 @@
-# Instaladores para Android
+# APK / Instaladores
 
-Esta carpeta contiene los APK publicados cuando haya una compilación disponible. Actualmente no hay ningún APK de Fuerza Personal 1.6.1 aquí; el repositorio conserva sus fuentes y las instrucciones para compilarlo en [Android 1.6.1](../docs/ANDROID.md) y [Compilación](../docs/COMPILAR.md).
+No se publica un APK en este repositorio. Descarga el proyecto fuente Android 1.6.2 y compílalo siguiendo `docs/COMPILAR.es.md` o `docs/COMPILAR.en.md`.
 
-Antes de instalar una compilación sobre otra, exporta el historial y conserva la misma firma. No desinstales una versión existente hasta confirmar que tienes una copia válida de tus perfiles.
+No APK is published in this repository. Download the Android 1.6.2 source project and build it using `docs/COMPILAR.es.md` or `docs/COMPILAR.en.md`.

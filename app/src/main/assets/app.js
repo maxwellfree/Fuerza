@@ -5,7 +5,7 @@ const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 const today=()=>iso(new Date()),dateAt=(s,n)=>{let d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)};
 const diff=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/86400000);
-const fmt=s=>new Date(s+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'});
+const fmt=s=>new Date(s+'T12:00:00').toLocaleDateString(localStorage.getItem('fuerza.lang')==='en'?'en-US':'es-ES',{day:'numeric',month:'short',year:'numeric'});
 const empty=()=>({version:1,profile:null,tests:[],sessions:[]});
 let data=empty(),p=null,session=null,screen='',chosen=0;
 const last=()=>data.tests[data.tests.length-1],save=()=>{try{localStorage.setItem(key,JSON.stringify(data))}catch(e){alert('No se pudo guardar en el teléfono. Exporta una copia desde Historial.');throw e}};
@@ -45,7 +45,7 @@ catalog[85][0]='Sentadilla con mancuernas';catalog[85][2]='Sujeta dos mancuernas
 catalog[53][2]='Apoya las manos sobre una pared firme. Acerca el pecho y empuja sin perder la alineación.';
 function escena(id,mini){
  const code=modelos[id]||'D'+String(id).padStart(3,'0');
- return visorHTML.replace('<script>', '<script>window.elegido="'+code+'";').replace('</style>',(mini?'header,.filtros,details,nav,aside,.controls{display:none!important}main{padding:0}article{display:block}figure{height:100vh;margin:0}':'')+'</style>')
+ return visorHTML.replace('<script>', '<script>window.elegido="'+code+'";').replace('</style>',(mini?'header,.filtros,details,nav,aside,.controls{display:none!important}main{padding:0}article{display:block}figure{height:100vh;margin:0}':'')+'</style>').replace('</script></html>','</script><script src="idioma.js"></script></html>')
 }
 function photo(id){return vista15(id)}
 function cover(){return ''}
@@ -283,7 +283,7 @@ function resumenHora15(parts){
 }
 function showDay(i){
  chosen=i;let idx=weekDay(),k=kind(i),parts=plan(i),day=dateAt(today(),i-idx);
- $('days').innerHTML=Array.from({length:7},(_,j)=>btn((idx===j?'Hoy':new Date(dateAt(today(),j-idx)+'T12:00:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric'}))+'<span>'+kind(j)+'</span>','showDay('+j+')',i===j?'sel':'')).join('');
+ $('days').innerHTML=Array.from({length:7},(_,j)=>btn((idx===j?'Hoy':new Date(dateAt(today(),j-idx)+'T12:00:00').toLocaleDateString(localStorage.getItem('fuerza.lang')==='en'?'en-US':'es-ES',{weekday:'short',day:'numeric'}))+'<span>'+kind(j)+'</span>','showDay('+j+')',i===j?'sel':'')).join('');
  let finished=data.sessions.some(x=>x.date===day&&x.type===k);
  let details=k==='Cardio'?'<p>Elige la modalidad, el ritmo y los minutos en Cardio.</p>':parts.map((u,j)=>{
  if(u.type==='pausa'||u.type==='fuerza'&&parts[j-2]&&parts[j-2].id===u.id)return '';

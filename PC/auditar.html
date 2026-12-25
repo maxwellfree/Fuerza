@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><script src="motor.js"></script><pre id="out">calculando</pre><script>
+(()=>{
+const db=catalogo.db.ejercicios, rad=180/Math.PI;
+const sub=(a,b)=>a.map((v,i)=>v-b[i]);
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+const len=a=>Math.hypot(...a);
+const ang=(a,b)=>Math.acos(Math.max(-1,Math.min(1,dot(a,b)/((len(a)||1)*(len(b)||1)))))*rad;
+const rows=[];
+for(let i=0;i<db.length;i++){
+ const series=[];
+ for(let f=0;f<120;f++){
+  let sides=[];
+  catalogo.scene(i,f/120,()=>{},(hip,knee,ankle,sh,elbow,hand,wrist,side,up,front,fd,footup,H)=>{
+   const flex=(a,b,c)=>180-ang(sub(a,b),sub(c,b));
+   sides.push({side,elbow:flex(sh,elbow,hand),knee:flex(hip,knee,ankle),hip:flex(sh,hip,knee),shoulder:ang(sub(elbow,sh),[0,1,0]),ankle:ang(sub(knee,ankle),sub(footup,ankle)),trunk:ang(sub(sh,hip),[0,1,0])});
+  });
+  series.push(sides);
+ }
+ const names=['elbow','knee','hip','shoulder','ankle','trunk'];
+ const stats={};
+ for(const name of names){const v=series.flatMap(x=>x.map(y=>y[name])).filter(Number.isFinite);stats[name]={min:Math.min(...v),max:Math.max(...v),range:Math.max(...v)-Math.min(...v)}}
+ rows.push({id:db[i].id,name:db[i].nombre,group:db[i].grupo,angles:stats,moving:names.filter(k=>stats[k].range>3)});
+}
+document.querySelector('#out').textContent=JSON.stringify({count:rows.length,thresholdDegrees:3,method:'120 uniform cycle samples, anatomical point vectors from catalogo.scene',rows},null,2);
+})();
+</script>
