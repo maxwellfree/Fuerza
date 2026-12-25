@@ -33,7 +33,7 @@ async function init({meta,glb}){
  $('huesos').onclick=()=>{skeleton=!skeleton;for(const l of meta.layers)layers[l.index].visible=!skeleton||l.id==='bones';$('huesos').textContent=skeleton?'Ver músculos':'Ver esqueleto';draw()};
  $('esquina').onclick=()=>$('original').classList.toggle('izq');
  $('lateral').onclick=()=>{cam.position.set(-cam.position.distanceTo(ctrl.target),0,0).add(ctrl.target);ctrl.update()};
- let modelo,pares=[],poses=[];
+ let modelo,pares=[],poses=[],ranges=[],moving=[false,false];
  const notas={
  brazo:['Codo–carga','Brazo y antebrazo con mano según Arm26 (1,86 y 1,53 kg). La carga sigue la dirección del antebrazo.'],
  mano:['Codo–carga','En la muñeca solo se considera la carga alineada con el antebrazo. El modelo no sigue el giro de la mano.'],
@@ -70,10 +70,15 @@ async function init({meta,glb}){
  rows=Array.from({length:120},(_,n)=>{
  const lados=captura(i,n/120),p=lados.find(x=>x.side===$('lado').value);poses.push([p,lados.find(x=>x!==p)]);
  const flex=(a,b,c)=>b.clone().sub(a).angleTo(c.clone().sub(b))/rad;
- return [flex(p.sh,p.el,p.w),flex(p.hip,p.k,p.a)]});
+ const degrees=(a,b)=>a.angleTo(b)/rad,vertical=new THREE.Vector3(0,1,0);
+ return [flex(p.sh,p.el,p.w),flex(p.hip,p.k,p.a),flex(p.sh,p.hip,p.k),degrees(p.el.clone().sub(p.sh),vertical),degrees(p.k.clone().sub(p.a),p.fu.clone().sub(p.a)),degrees(p.sh.clone().sub(p.hip),vertical)]});
+ ranges=rows[0].map((_,k)=>{const v=rows.map(r=>r[k]);return [Math.min(...v),Math.max(...v)]});
+ moving=ranges.map(r=>r[1]-r[0]>3);
  if(i<inicioCardio)calcular();else pares=[];let html='';
+ const labels=[['Codo','codo','#13665b'],['Rodilla','rodilla','#ae4a20'],['Cadera','cadera','#3879a8'],['Brazo respecto a vertical','brazoAng','#8158a6'],['Tobillo','tobillo','#b47a18'],['Tronco respecto a vertical','troncoAng','#54764a']];
  for(const a of [0,90,180]){const y=113-a*.55;html+='<text x="3" y="'+(y+4)+'" font-size="11" fill="#46625a">'+a+'°</text><path d="M35 '+y+'h318" stroke="#d3dfd8"/>'}
- for(const k of [0,1])html+='<polyline fill="none" stroke="'+['#13665b','#ae4a20'][k]+'" stroke-width="2.5" points="'+rows.map((r,n)=>(35+n*2.65)+','+(113-r[k]*.55)).join(' ')+'"/>';
+ for(let k=0;k<labels.length;k++)if(moving[k])html+='<polyline fill="none" stroke="'+labels[k][2]+'" stroke-width="2.5" points="'+rows.map((r,n)=>(35+n*2.65)+','+(113-r[k]*.55)).join(' ')+'"/>';
+ $('angulos').innerHTML=labels.map((x,k)=>moving[k]?'<div style="color:'+x[2]+'">━ '+x[0]+'<b id="'+x[1]+'"></b><small>'+Math.round(ranges[k][0])+'–'+Math.round(ranges[k][1])+'° en el ciclo</small></div>':'').join('')||'<p>Sin cambio angular apreciable en las medidas mostradas.</p>';
  $('graf').innerHTML=html+'<path id="cursor" d="M0 7V119" stroke="#112f2b"/>';
  }
  $('lado').onchange=()=>{chart();draw()};
@@ -88,8 +93,16 @@ async function init({meta,glb}){
  $('ang1').textContent=modelo[1]==='Codo'||modelo[1]==='Rodilla'?Math.round(rows[j][modelo[1]==='Codo'?0:1])+'° de flexión':'';
  }
  $('cursor').setAttribute('transform','translate('+(35+j*2.65)+' 0)');
- $('codo').textContent=Math.round(rows[j][0])+'°';$('rodilla').textContent=Math.round(rows[j][1])+'°';
+ const ids=['codo','rodilla','cadera','brazoAng','tobillo','troncoAng'];for(let k=0;k<ids.length;k++)if(moving[k]){const node=$(ids[k]);if(node)node.textContent=Math.round(rows[j][k])+'°'}
  $('fase').textContent=Math.round(j/119*100)+' %'}
+ if(i<inicioCardio&&window.parent!==window){
+  const mod=modeloCarga(catalogo.list[i][0],personal15),mm=pares.length?pares[j]:null;
+  window.parent.postMessage({type:'fuerza-pose-pc16',id:catalogo.db.ejercicios[i].id,frame:j,total:120,
+   elbow:rows[j]?.[0]??null,knee:rows[j]?.[1]??null,angles:rows[j],angleRanges:ranges,movingAngles:moving,
+   proximal:mod[0],distal:mod[1],kind:mod[2],loadName:mod[3],loadKg:+$('kg').value,
+   distanceCm:+$('cm').value,externalTorque:mm?mm[0]:null,leverCm:mm?mm.palancas[0]:null,
+   modelNotes:mod[2]},'*')
+ }
  const p=mover(i,j/120);
  for(const n in p.rot)bones[n].quaternion.copy(p.rot[n]);
  bones.root.position.copy(p.offset);aparato(i,j/120,p.factor);renderer.render(scene,cam);

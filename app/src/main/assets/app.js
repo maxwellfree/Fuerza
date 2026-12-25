@@ -570,14 +570,14 @@ function validate(x){
  !Array.isArray(x.sessions)||!x.sessions.every(s=>date(s.date)&&(!s.plan||(Array.isArray(s.plan)&&s.plan.every(t=>typeof t==="string")))&&num(s.minutes,0,1440)&&num(s.cardio,0,s.minutes)&&num(s.effort,0,2)&&Array.isArray(s.sets)&&s.sets.every(r=>num(r.id,0,210)&&catalog[r.id]&&num(r.reps,1,99)&&(r.kg==null||(Number.isFinite(r.kg)&&r.kg>=0&&r.kg<=500))&&(r.target==null||num(r.target,1,99)))))throw Error('Datos inválidos')
 }
 
-const prefix='fuerza.historia.v1.';
+const prefix='fuerza.pc14.';
 function createKey(){key=prefix+Date.now()+'-'+Math.random().toString(36).slice(2)}
 let keys=[];
 function users(){
  keys=Object.keys(localStorage).filter(k=>k.indexOf(prefix)===0);
  app.innerHTML='<div class="grid"><section><small>Fuerza · Entrenador personal</small><h1>¿Quién entrena hoy?</h1><p>Cada perfil conserva sus propias sesiones y revisiones en este dispositivo.</p>'+cover()+'</section><section class="card"><h2>Perfiles locales</h2>'+keys.map((k,i)=>{
  try{let x=JSON.parse(localStorage.getItem(k));return '<div class="row item"><div><b>'+esc(x.profile.name)+'</b><br>'+x.sessions.length+' sesiones · Desde '+fmt(x.profile.start)+'</div>'+btn('Entrar','enter('+i+')')+btn('Borrar perfil','borrarPerfil15('+i+')','borrarPerfil15')+'</div>'}catch(e){return '<p>Perfil ilegible</p>'}
- }).join('')+'<div class="row item">'+btn('Crear perfil','register()','light')+btn('Importar copia',"go('historia')",'light')+'</div><p class="note">Los perfiles no tienen contraseña. Usa una cuenta privada del dispositivo si compartes el dispositivo.</p></section></div>'
+ }).join('')+'<div class="row item">'+btn('Crear perfil','register()','light')+btn('Importar copia',"go('historia')",'light')+'</div><p class="note">Los perfiles no tienen contraseña. Usa una cuenta privada del PC si compartes el PC.</p></section></div>'
 }
 function borrarPerfil15(i){
  const k=keys[i];

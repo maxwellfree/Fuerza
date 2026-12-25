@@ -9,7 +9,6 @@ function snapshot(){
  }
  if(nativeClock&&scheduled!==(active?stamp:'')){
  scheduled=active?stamp:'';
- FuerzaAndroid.activo(active);
  FuerzaAndroid.programar(active?Math.round(s.last+(u.sec-s.elapsed)*1000):0)
  }
 }
@@ -50,7 +49,7 @@ function stageExtras(u,next){
  if(nativeClock)box.insertAdjacentHTML('beforeend','<button class="light" onclick="FuerzaAndroid.permisos()">Configurar avisos del reloj</button><p id="aviso15"></p>');
  if(u.id!=null){const f=fisicaMovimiento(u.id);f.open=false;box.append(f)}
  if(u.type==='moderado'||session.type==='Cardio'){
- box.insertAdjacentHTML('beforeend','<details><summary>Durante el cardio</summary><p>Abre tu reproductor externo. El reloj sigue contando. El control de audio y la reproducción en segundo plano dependen de cada aplicación.</p>'+ (nativeClock?btn('Reproductor de audio','FuerzaAndroid.audio()','light'):'')+' <a target="_self" rel="noopener" href="https://www.rtve.es/play/radio/">Radio</a> · <a target="_self" rel="noopener" href="https://www.youtube.com/">YouTube</a></details>')
+ box.insertAdjacentHTML('beforeend','<details><summary>Durante el cardio</summary><p>Abre tu reproductor externo. El reloj sigue contando. El control de audio y la reproducción en segundo plano dependen de cada aplicación.</p>'+ (nativeClock?btn('Reproductor de audio','FuerzaAndroid.audio()','light'):'')+' <a target="_blank" rel="noopener" href="https://www.rtve.es/play/radio/">Radio</a> · <a target="_blank" rel="noopener" href="https://www.youtube.com/">YouTube</a></details>')
  }
 }
 function balance15(){

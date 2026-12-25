@@ -24,3 +24,51 @@ body{overflow-wrap:anywhere}button,input,select{min-height:44px}
 #pruebas .card{margin-bottom:18px}
 .marcha{background:#edf4e4;border-radius:16px;text-align:center;padding:8px}.paso{transform-box:fill-box;transform-origin:top center;animation:andar 1.6s ease-in-out infinite}.paso.op{animation-delay:-.8s}@keyframes andar{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}@media(prefers-reduced-motion:reduce){.paso{animation:none}}
 #entrada15{position:fixed;inset:0;display:grid;place-content:center;background:#123835;color:white;text-align:center;z-index:9999;font-size:26px;letter-spacing:3px}#entrada15 svg{margin:auto;width:150px}#entrada15 small{color:#c6e776;font-size:13px;margin:12px}
+.fisica{margin-top:14px;padding:14px;background:#f4f7f1;border-radius:14px}.fisica summary{font-weight:700;cursor:pointer}.fisica label{display:block;flex:1;min-width:120px}.fisica input{width:100%;margin-top:5px}.fisica svg{width:100%;background:#fff;border-radius:10px}.fisica .cifras{margin:12px 0}.fisica .cifras b{font-size:20px}
+.vista15{width:100%;height:650px;display:block;border:0;border-radius:14px;background:white;color-scheme:light}.brand{text-decoration:none;color:inherit}#cardio15{background:white;padding:12px;border-radius:16px;margin-bottom:12px}
+body:has(.entreno15) header,body:has(.entreno15) footer{display:none}
+main.wrap:has(.entreno15){max-width:none;padding:0}
+.entreno15{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,26vw,435px);height:100vh;height:100dvh;background:#f3f5ef}
+.modeloSesion{width:100%;height:100%;border:0}
+.guia15{overflow:auto;padding:10px 14px 24px 4px;min-width:0}
+.guia15:only-child{grid-column:1/-1;width:min(100%,660px);margin:auto}
+.guia15 .card{padding:21px;margin:0 0 12px}
+.guia15 .time{font-size:clamp(54px,5vw,84px);line-height:1.15;margin:12px 0;font-variant-numeric:tabular-nums}
+.guia15 .row,.acciones15{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.guia15 button{padding:11px 9px;flex:auto;font-size:15px}
+.guia15 p:last-child{margin-bottom:0}
+.acciones15 button:first-child{background:#ffeadb;color:#853514}
+@media(max-width:980px){
+.entreno15{grid-template-columns:1fr;grid-template-rows:52% 48%}
+.guia15{padding:6px 10px 20px;grid-row:2}
+.guia15 .card{padding:12px 16px}
+.guia15 .time{font-size:46px;margin:4px 0}
+.guia15 h2,.guia15 small{margin-bottom:4px}
+.guia15:only-child{grid-row:1/-1}
+}
+body:has(#estudio3d[open]){--lateral:clamp(370px,29vw,490px);padding-left:calc(100% - var(--lateral))}
+#estudio3d[open]{position:fixed;inset:0 auto 0 0;margin:0;width:calc(100% - var(--lateral));height:100dvh}
+body:has(#estudio3d[open]) .wrap{padding:14px}
+body:has(#estudio3d[open]) .grid,body:has(#estudio3d[open]) .form{grid-template-columns:1fr}
+body:has(#estudio3d[open]) nav{gap:4px}
+body:has(#estudio3d[open]) nav button{padding:7px 9px}
+body:has(#estudio3d[open]) .card{padding:17px}
+body:has(#estudio3d[open]) h1{font-size:32px}
+body:has(#estudio3d[open]) .vista15,body:has(#estudio3d[open]) #cardio15{display:none}
+@media(max-width:1050px){
+body:has(#estudio3d[open]){padding-left:0;padding-top:51dvh}
+#estudio3d[open]{width:100%;height:51dvh;z-index:200}
+}
+button.borrarPerfil15{background:#ffede7;color:#8c321e}button.borrarPerfil15:hover{background:#ffdbcf}
+.consejo15{background:#edf3f1;border-left:5px solid #47736e;padding:14px;border-radius:12px;margin:12px 0;font-size:15px;color:#153e37}
+.consejo15 p{margin:5px 0}.consejo15.reducir{background:#fff1d9;border-color:#ad6112}.consejo15.parar{background:#ffebe6;border-color:#a7331e}
+.consejo15 input,.consejo15 output{display:block;width:100%;margin-top:5px}.consejo15 .exceso15{color:#982115;font-weight:700}
+#acerca{width:min(740px,94vw);padding:0 26px 26px;scroll-padding-top:100px}
+#acerca .cabecera15{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;padding:19px 0;border-bottom:1px solid #d5e0dc;margin-bottom:16px;z-index:1}
+#acerca .cabecera15 small,#acerca .cabecera15 h2{margin:0}
+#acerca .refs{border-top:1px solid #d5e0dc}
+#acerca .refs summary{color:#135e53}
+#acerca a{color:#126657;text-underline-offset:3px}
+.acerca15{font-size:14px;padding:9px 13px}
+.guia15 .acerca15{margin:0 0 12px}
+@media(max-width:500px){#acerca{padding:0 15px 16px}#acerca h2{font-size:21px}}

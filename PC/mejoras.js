@@ -23,24 +23,31 @@ function recover(){
  display();tick();snapshot()
  }catch(e){console.error(e)}
 }
+function urlAtlas15(id,mini){
+ const code=id==null?'':typeof id==='string'&&id.startsWith('A00')?id:modelos[id]||'D'+String(id).padStart(3,'0');
+ const medidas=p?[p.height,...segmentos15.map(([k])=>p[k]||0)].join(','):'';
+ return 'atlas.html'+(mini?'?mini':'')+'#'+medidas+'/'+(localStorage.getItem('cuerpo15')||'masculino')+'/'+code
+}
 function openAtlas(id){
  const frame=estudio.querySelector('iframe');
- const code=id==null?'':modelos[id]||'D'+String(id).padStart(3,'0');
- frame.removeAttribute('srcdoc');frame.src='atlas.html#'+(localStorage.getItem('cuerpo15')||'masculino')+'/'+code;
- estudio.showModal()
+ frame.removeAttribute('srcdoc');frame.src=urlAtlas15(id,false);
+ if(!estudio.open)estudio.setAttribute('open','')
+}
+function vista15(id){
+ return '<iframe class="vista15" loading="lazy" title="Movimiento y músculos" src="'+esc(urlAtlas15(id,true))+'"></iframe><a href="'+esc(urlAtlas15(id,false))+'" onclick="openAtlas('+JSON.stringify(id).replace(/"/g,'&quot;')+');return false">Ampliar vista</a>'
+}
+function modalidad15(u){
+ if(u.title==='Calentamiento'||u.title.startsWith('Marcha')||u.title==='Caminar')return 'A001';
+ const actividad=session.parts.find(x=>activities.includes(x.title));
+ if(actividad&&session.type==='Cardio')return 'A00'+(activities.indexOf(actividad.title)+1);
+ if(u.type==='trote')return 'A004';
+ if(['Calentar','Vuelta a la calma'].includes(u.title))return 'A001';
+ return null
 }
 function stageExtras(u,next){
- const box=app.querySelector('section:last-of-type');
- if(u.type==='pausa'&&next&&next.reps){
- const before=previous(next.id);
- const preview=document.createElement('div');
- preview.innerHTML='<small>Siguiente serie</small><h2>'+esc(next.title)+'</h2><b>'+next.reps+' repeticiones</b><p>'+esc(next.text)+'</p>'+(before&&before.kg!=null?'<p>Última carga registrada · '+Number(before.kg)+' kg</p>':'')+photo(next.id);
- const f=document.createElement('iframe');f.title='Siguiente ejercicio';f.style.cssText='width:100%;height:230px;border:0;border-radius:14px';f.srcdoc=escena(next.id,true);preview.append(f);box.prepend(preview)
- }
- if(/calentamiento/i.test(u.title)){
- box.insertAdjacentHTML('afterbegin','<div class="marcha"><svg viewBox="0 0 220 145" width="100%" height="175" role="img" aria-label="Marcha suave alternando brazos y piernas"><path d="M25 137H195" stroke="#859b85"/><g stroke-linecap="round" fill="none" stroke-width="10" stroke="#185449"><circle cx="110" cy="21" r="11" fill="#185449"/><path d="M110 42V83"/><path class="paso" d="M110 80L116 109L110 132"/><path class="paso op" d="M110 42L110 67L126 79"/><g stroke="#86a62e"><path class="paso op" d="M110 80L116 109L110 132"/><path class="paso" d="M110 42L110 67L126 79"/></g></g></svg><p>Marcha suave · Alterna los brazos sin forzar.</p></div>')
- }
+ const box=app.querySelector('.guia15');
  if(nativeClock)box.insertAdjacentHTML('beforeend','<button class="light" onclick="FuerzaAndroid.permisos()">Configurar avisos del reloj</button><p id="aviso15"></p>');
+ if(u.id!=null){const f=fisicaMovimiento(u.id);f.open=false;box.append(f)}
  if(u.type==='moderado'||session.type==='Cardio'){
  box.insertAdjacentHTML('beforeend','<details><summary>Durante el cardio</summary><p>Abre tu reproductor externo. El reloj sigue contando. El control de audio y la reproducción en segundo plano dependen de cada aplicación.</p>'+ (nativeClock?btn('Reproductor de audio','FuerzaAndroid.audio()','light'):'')+' <a target="_blank" rel="noopener" href="https://www.rtve.es/play/radio/">Radio</a> · <a target="_blank" rel="noopener" href="https://www.youtube.com/">YouTube</a></details>')
  }
@@ -61,3 +68,11 @@ function balance15(){
  }
  app.append(card)
 }
+function informeFinal(h){
+ const grupos={};for(const r of h.sets||[]){const g=grupos14[r.id]||'Otros',a=grupos[g]||(grupos[g]={series:0,reps:0,carga:0,cargadas:0,ejercicios:new Set()});a.series++;a.reps+=r.reps;a.ejercicios.add(r.id);if(Number.isFinite(r.kg)){a.carga+=r.kg*r.reps;a.cargadas+=r.reps}}
+ const expected=(h.plan||[]).filter(x=>/ · \d+\/\d+$/.test(x)).length,done=(h.sets||[]).length,sorted=Object.entries(grupos).sort((a,b)=>b[1].series-a[1].series);
+ return '<section class="card informe"><small>Informe de sesión · '+fmt(h.date)+'</small><h1>Tu balance de hoy</h1><p>'+esc(h.type)+' · '+h.minutes+' min · '+h.cardio+' min de cardio moderado</p><div class="cifras"><div>Series completadas<b>'+done+' / '+expected+'</b></div><div>Esfuerzo declarado<b>'+['Fácil','Cómodo','Difícil'][h.effort]+'</b></div><div>Trabajo directo<b>'+sorted.reduce((n,x)=>n+x[1].series,0)+' series</b></div><div>Repeticiones<b>'+sorted.reduce((n,x)=>n+x[1].reps,0)+'</b></div></div>'+
+ '<h2>Detalle por ejercicio y grupo muscular</h2>'+ (sorted.length?sorted.map(([name,a])=>'<article class="item"><h3>'+esc(name)+'</h3><p>'+a.ejercicios.size+' ejercicios · '+a.series+' series · '+a.reps+' repeticiones</p>'+Array.from(a.ejercicios).map(id=>'<p>'+esc(catalog[id][0])+' · '+h.sets.filter(r=>r.id===id).map(r=>r.reps+' rep'+(r.kg!=null?' · '+r.kg+' kg':'' )).join(' / ')+'</p>').join('')+(a.cargadas?'<small>Repeticiones con carga registrada: '+a.cargadas+' · suma kg × repeticiones: '+a.carga.toFixed(0)+'</small>':'')+'</article>').join(''):'<p>No se registraron series. La sesión queda guardada como cardio o actividad incompleta.</p>')+
+ '<h2>Balance y próxima revisión</h2><p>'+(done<expected?'Quedaron '+(expected-done)+' series sin confirmar.':'Se confirmaron todas las series previstas.')+(h.pain?' Indicaste dolor. La aplicación pausará la progresión.':' No se usa este informe para diagnosticar ni asignar un nivel poblacional.')+'</p><p>'+esc(h.note||'Sin notas adicionales.')+'</p><p class="note">Las series cuentan el trabajo registrado; no estiman activación muscular. Registra el próximo test semanal para comparar tu evolución contigo mismo.</p>'+btn('Ver historial','go(\'historia\')')+' '+btn('Volver a Hoy','go(\'hoy\')','light')+'</section>'
+}
+

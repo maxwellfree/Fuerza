@@ -72,21 +72,7 @@ button.borrarPerfil15{background:#ffede7;color:#8c321e}button.borrarPerfil15:hov
 .acerca15{font-size:14px;padding:9px 13px}
 .guia15 .acerca15{margin:0 0 12px}
 @media(max-width:500px){#acerca{padding:0 15px 16px}#acerca h2{font-size:21px}}
-@media(max-width:1050px){
- #estudio3d[open]{height:50dvh}
- body:has(#estudio3d[open]){padding-top:50dvh}
- #estudio3d>button{padding:8px;font-size:14px}
- .guia15{overscroll-behavior:contain}
- .guia15 .dark .row{margin:6px 0}
- .guia15 .dark h2{font-size:20px}
- .guia15 .dark .time{font-size:40px}
- .guia15 .dark p{font-size:14px}
- .guia15 .dark{padding:10px 14px}
- .acciones15 button,.guia15 button{min-height:44px}
-}
-@media(orientation:landscape) and (max-width:1050px){
- body:has(#estudio3d[open]){padding:0 0 0 52%}
- #estudio3d[open]{height:100dvh;width:52%}
- .entreno15{grid-template-columns:52% 48%;grid-template-rows:100%}
- .guia15{grid-column:2;grid-row:1}
-}
+
+/* Android navigation safe area: keep the final controls above system navigation. */
+@supports (padding: max(0px)) { .guia15 { padding-bottom: max(36px, env(safe-area-inset-bottom)); scroll-padding-bottom: max(36px, env(safe-area-inset-bottom)); } body:has(.entreno15) { padding-bottom: env(safe-area-inset-bottom); } }
+@media (max-width:980px) { .guia15 { padding-bottom: max(42px, env(safe-area-inset-bottom)); scroll-padding-bottom: max(42px, env(safe-area-inset-bottom)); } }

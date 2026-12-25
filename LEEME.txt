@@ -1,5 +1,5 @@
-FUERZA PERSONAL · ANDROID 1.5.1 · Código fuente
-Identificador ws.moreno.fuerza.personal · versionCode 7
+FUERZA PERSONAL · ANDROID 1.6.0 · Código fuente
+Identificador ws.moreno.fuerza.personal · versionCode 8
 Android 8.0 o posterior. El atlas necesita Android System WebView actualizado y WebGL 2.
 
 PREPARACIÓN
@@ -30,3 +30,5 @@ PRUEBA EN EL TELÉFONO
 Comprueba el atlas en vertical y horizontal, los dos modelos, la marcha, bicicleta, elíptica y trote. Prueba una serie, el aviso de carga, la pausa, Acerca de y el regreso desde el botón Atrás.
 Durante una etapa usa Configurar avisos del reloj para revisar notificaciones, alarmas y el canal Final de etapa. Comprueba un intervalo corto con pantalla bloqueada. Los permisos, el ahorro de batería y No molestar pueden limitar los avisos. Un reinicio o una parada forzada pueden cancelarlos.
 Comprueba que se recupera una etapa pendiente y que se puede exportar e importar un perfil de prueba. El perfil de carga es experimental y no predice lesiones.
+
+PC16 incluye una zona inferior adicional en el panel desplazable para que los controles queden accesibles sobre la navegación del sistema Android.
